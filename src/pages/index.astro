@@ -3,175 +3,375 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroFilm from '@/components/HeroFilm.astro';
-import ProjectBand from '@/components/ProjectBand.astro';
+import StatementPin from '@/components/StatementPin.astro';
+import SelectedShowcase from '@/components/SelectedShowcase.astro';
 import ProjectRow from '@/components/ProjectRow.astro';
 import { SERVICES, SERVICE_AREAS, SITE } from '@/site.config';
 import studioDuo from '@/assets/studio/04-socios-tropikos.webp';
+import casaBrutDining from '@/assets/projects/casa-brut/04-cozinha-ilha.webp';
+import casaBrutCover from '@/assets/projects/casa-brut/01-cover.webp';
+import ipubiMirror from '@/assets/projects/casa-ipubi/01-cover.webp';
+import edfDivaDining from '@/assets/projects/apartamento-edf-diva/01.jpg';
+import methodObra from '@/assets/method/03-execucao-obra.jpg';
+import methodConsultoria from '@/assets/method/04-consultoria.jpg';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const featured = projects.filter((entry) => entry.data.featured).slice(0, 4);
+
+const methodMedia = [
+  {
+    src: casaBrutDining,
+    alt: 'Sala de jantar e claraboia em laje nervurada de concreto aparente com palmeiras ao fundo na Casa BRUT',
+    tag: 'ARQUITETURA.JPG',
+    offset: 'md:mt-0',
+    float: 35,
+  },
+  {
+    src: edfDivaDining,
+    alt: 'Mesa escultural em pedra perfurada, poltronas bouclé e luminárias em vidro soprado no Apartamento Edf Diva',
+    tag: 'INTERIORES.JPG',
+    offset: 'md:mt-16',
+    float: 95,
+  },
+  {
+    src: methodObra,
+    alt: 'Canteiro de obra em concreto aparente ripado, formas de madeira estruturais, blocos de travertino e madeira empilhados sob luz natural',
+    tag: 'OBRA.JPG',
+    offset: 'md:mt-32',
+    float: 145,
+  },
+  {
+    src: methodConsultoria,
+    alt: 'Mesa de estúdio em travertino com plantas arquitetônicas abertas, escalímetro em latão e amostras de concreto, pedra e nogueira',
+    tag: 'CONSULTORIA.JPG',
+    offset: 'md:mt-48',
+    float: 190,
+  },
+];
 ---
 
-<BaseLayout title={`${SITE.name} — Arquitetura e Interiores no Recife`}>
-  <section class="flex min-h-[100svh] flex-col">
-    <div
-      class="shell grid grid-cols-12 gap-5 pt-[calc(var(--header-y)+4rem)] sm:pt-[calc(var(--header-y)+5.5rem)]"
-    >
-      <div class="col-span-12 md:col-span-5 md:col-start-7">
-        <p class="body-copy max-w-[25rem]">
-          <span class="text-ink">Trópikos Arquitetos</span>{' '}
-          <span class="text-concrete">
-            é um escritório de arquitetura e interiores no Recife. Projetamos e executamos
-            arquitetura autoral — do primeiro estudo à entrega das chaves, com atenção ao lugar, ao
-            clima e ao modo de morar de cada cliente.
-          </span>
-        </p>
-        <p class="caption mt-6 text-concrete">Desde {SITE.founded} — Parnamirim, Recife</p>
+<BaseLayout title={`${SITE.name} — Arquitetura e Interiores no Recife`} heroDark>
+  {/* 00 HERO — Full-bleed 100svh architectural film, editorial serif, coordinates & cropped wordmark */}
+  <HeroFilm />
+
+  {/* 01 MANIFESTO — Sticky scroll pill-to-fullscreen architectural reveal */}
+  <StatementPin />
+
+  {/* 02 PROJETOS SELECIONADOS — Asymmetric staggered gallery + WebGL linen-curtain hover shader */}
+  <SelectedShowcase projects={featured} />
+
+  {/* 03 MÉTODO — Four architectural layers on deep basalt onyx */}
+  <section aria-labelledby="heading-metodo" class="inverse relative overflow-x-clip py-[clamp(4.5rem,9vw,9.5rem)]">
+    <div data-axis aria-hidden="true" class="axis axis-light"></div>
+
+    <div class="shell relative z-10">
+      <div class="flex items-baseline justify-between gap-4 border-t border-paper/18 pt-4">
+        <span class="caption text-concrete">03 / 06 · Método</span>
+        <span class="caption text-concrete">Do conceito à entrega</span>
+      </div>
+
+      <div class="mt-[clamp(3rem,6vw,5.5rem)] grid grid-cols-12 items-end gap-y-6 md:gap-x-6">
+        <h2
+          id="heading-metodo"
+          data-reveal
+          class="serif col-span-12 text-[clamp(3rem,6.4vw,6rem)] leading-[0.94] tracking-[-0.025em] text-paper md:col-span-7"
+        >
+          A arquitetura se resolve<br />em quatro camadas.
+        </h2>
+        <div class="col-span-12 flex md:col-span-4 md:col-start-9 md:justify-end">
+          <a href="/servicos" class="caption link-rule pressable text-paper tap">
+            Ver serviços →
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-[clamp(3rem,6vw,5rem)] grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        {
+          SERVICES.map((service, idx) => {
+            const media = methodMedia[idx] ?? methodMedia[0];
+            return (
+              <article data-float={media.float} class:list={['flex flex-col gap-4', media.offset]}>
+                <div class="aspect-square w-full overflow-hidden bg-black/40">
+                  <Image
+                    src={media.src}
+                    alt={media.alt}
+                    data-reveal-img
+                    class="h-full w-full object-cover"
+                    widths={[640, 1000, 1440]}
+                    sizes="(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 92vw"
+                    quality={92}
+                    format="webp"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="caption flex items-baseline justify-between text-concrete">
+                  <span>{service.index}</span>
+                  <span>{media.tag}</span>
+                </div>
+                <h3 class="serif text-[clamp(1.55rem,2.1vw,1.95rem)] leading-[1.08] tracking-[-0.02em] text-paper">
+                  {service.title}
+                </h3>
+                <p class="body-copy text-concrete">{service.body}</p>
+              </article>
+            );
+          })
+        }
       </div>
     </div>
-
-    <HeroFilm />
   </section>
 
-  <section class="shell pt-[clamp(5rem,10vw,10rem)]">
-    <div class="rule-top flex items-baseline justify-between gap-4 py-4">
-      <h2 class="caption">Projetos selecionados</h2>
-      <p class="caption text-concrete">({String(featured.length).padStart(2, '0')})</p>
-    </div>
-  </section>
+  {/* 04 O ESTÚDIO + PANORAMIC APERTURE INTERLUDE */}
+  <section aria-labelledby="heading-estudio" class="relative overflow-x-clip bg-paper py-[clamp(4.5rem,9vw,9.5rem)]">
+    <div data-axis aria-hidden="true" class="axis axis-stone"></div>
 
-  <div class="mt-4 sm:mt-8 space-y-3 sm:space-y-6 bg-paper">
-    {
-      featured.map((entry, i) => (
-        <ProjectBand
-          index={`(${String(i + 1).padStart(2, '0')})`}
-          title={entry.data.title}
-          href={`/projetos/${entry.id}`}
-          location={entry.data.location}
-          year={entry.data.year}
-          typology={entry.data.typology}
-          image={entry.data.cover}
-          imageAlt={entry.data.coverAlt}
-          video={entry.data.video}
-          poster={entry.data.poster}
+    <div class="shell relative z-10">
+      <div class="flex items-baseline justify-between gap-4 border-t border-hairline pt-4">
+        <span class="caption text-concrete">04 / 06 · O estúdio</span>
+        <span class="caption text-concrete">Recife · Desde {SITE.founded}</span>
+      </div>
+
+      <div class="mt-[clamp(3rem,6vw,5.5rem)] grid grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-8">
+        <figure class="md:col-span-5 md:col-start-1">
+          <a href="/estudio" class="group block" aria-label="Conhecer o estúdio">
+            <div class="relative aspect-[4/5] w-full max-w-[27rem] overflow-hidden bg-onyx">
+              <Image
+                src={studioDuo}
+                alt="Sílvio Melo Jr. e Bruno Ícaro, sócios-fundadores do Trópikos Arquitetos"
+                data-reveal-img
+                class="hover-zoom-img h-full w-full object-cover"
+                widths={[480, 760, 1000]}
+                sizes="(min-width: 768px) 27rem, 90vw"
+                format="webp"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </a>
+          <figcaption class="caption mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-concrete">
+            <span>Sílvio Melo Jr. &amp; Bruno Ícaro</span>
+            <span>Sócios-fundadores</span>
+          </figcaption>
+        </figure>
+
+        <div class="md:col-span-6 md:col-start-7">
+          <h2
+            id="heading-estudio"
+            data-reveal
+            class="serif text-[clamp(2.5rem,5vw,4.6rem)] leading-[0.98] tracking-[-0.025em] text-ink"
+          >
+            Poucos projetos por ano, presença inteira em cada obra.
+          </h2>
+          <p class="body-copy mt-6 max-w-[46ch] text-concrete">
+            Nossa sede fica no Parnamirim, no Recife. Acompanhamos cada fase de perto — da leitura
+            do terreno ao último detalhe de marcenaria — para que a arquitetura construída honre o
+            desenho original.
+          </p>
+
+          <dl class="mt-10 grid grid-cols-3 gap-6 border-t border-hairline pt-6">
+            <div data-rise>
+              <dt class="caption text-concrete">Fundação</dt>
+              <dd
+                data-count={SITE.founded}
+                data-from="2015"
+                class="serif mt-1 text-[clamp(2rem,3.6vw,3.4rem)] leading-none tabular-nums text-ink"
+              >
+                {SITE.founded}
+              </dd>
+            </div>
+            <div data-rise>
+              <dt class="caption text-concrete">Acervo</dt>
+              <dd
+                data-count={projects.length}
+                data-from="0"
+                class="serif mt-1 text-[clamp(2rem,3.6vw,3.4rem)] leading-none tabular-nums text-ink"
+              >
+                {projects.length}
+              </dd>
+            </div>
+            <div data-rise>
+              <dt class="caption text-concrete">Cidades PE</dt>
+              <dd
+                data-count={SERVICE_AREAS.length + 1}
+                data-from="0"
+                class="serif mt-1 text-[clamp(2rem,3.6vw,3.4rem)] leading-none tabular-nums text-ink"
+              >
+                {SERVICE_AREAS.length + 1}
+              </dd>
+            </div>
+          </dl>
+
+          <a href="/estudio" class="caption link-rule pressable mt-9 text-ink tap">
+            Conhecer o estúdio →
+          </a>
+        </div>
+      </div>
+
+      {/* Panoramic Scroll-Zoom & Aperture Interlude */}
+      <figure
+        data-pano
+        class="relative mt-[clamp(4.5rem,9vw,8rem)] h-[clamp(22rem,62svh,44rem)] w-full overflow-hidden bg-onyx"
+      >
+        <Image
+          src={ipubiMirror}
+          alt="Espelho d'água minimalista, varanda sombreada e paisagismo tropical da Casa Ipubi"
+          data-pano-img
+          class="h-full w-full object-cover"
+          widths={[960, 1600, 2400]}
+          sizes="100vw"
+          quality={92}
+          format="webp"
+          loading="lazy"
+          decoding="async"
         />
-      ))
-    }
-  </div>
-
-  <section class="shell pt-[clamp(4rem,8vw,8rem)] pb-[clamp(4rem,8vw,8rem)]">
-    <div class="rule-top flex items-baseline justify-between gap-4 py-4">
-      <h2 class="caption">Índice de projetos</h2>
-      <a href="/projetos" class="caption link-rule text-concrete">Ver todos ↗</a>
-    </div>
-    <div>
-      {projects.map((entry, i) => <ProjectRow entry={entry} index={i + 1} />)}
-    </div>
-  </section>
-
-  <section class="inverse">
-    <div class="shell grid grid-cols-1 items-center gap-12 py-[clamp(4rem,8vw,7rem)] md:grid-cols-12 md:gap-10">
-      <figure class="md:col-span-5 md:col-start-2">
-        <a href="/estudio" class="group block" aria-label="Conhecer o estúdio">
-          <div class="relative mx-auto aspect-[4/5] w-full max-w-[23rem] overflow-hidden bg-black">
-            <Image
-              src={studioDuo}
-              alt="Sílvio Melo Jr., à esquerda, e Bruno Ícaro, à direita — sócios-fundadores do Trópikos Arquitetos, lado a lado no estúdio"
-              class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-              widths={[420, 640, 800]}
-              sizes="(min-width: 768px) 23rem, 80vw"
-              format="webp"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </a>
-        <figcaption class="caption mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-concrete">
-          <span>Sócios-fundadores</span>
-          <span>Sílvio Melo Jr. (esq.) e Bruno Ícaro (dir.)</span>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0"
+          style="background: linear-gradient(180deg, transparent 55%, rgba(17,17,16,0.72) 100%);"
+        ></div>
+        <figcaption class="caption absolute inset-x-4 bottom-4 flex flex-wrap items-baseline justify-between gap-4 text-paper/90 sm:inset-x-6 sm:bottom-6">
+          <span>Água, sombra e ventilação natural.</span>
+          <span>CASA_IPUBI.JPG</span>
         </figcaption>
       </figure>
+    </div>
+  </section>
 
-      <div class="md:col-span-4 md:col-start-8">
-        <p class="caption text-concrete">O estúdio</p>
-        <p class="mt-6 text-[clamp(1.8rem,3.2vw,3rem)] leading-[1.04] tracking-[-0.04em] text-balance">
-          O projeto não termina no papel.
-        </p>
-        <p class="body-copy mt-5 max-w-[36ch] text-concrete">
-          Acompanhamos cada obra de perto — do primeiro estudo à entrega das chaves — para que a
-          arquitetura chegue de pé ao fim.
-        </p>
-        <a
-          href="/estudio"
-          class="caption mt-9 inline-flex items-center gap-2 border-b border-paper/60 pb-1 transition-colors hover:border-paper"
-        >
-          Conhecer o estúdio <span aria-hidden="true">↗</span>
-        </a>
+  {/* 05 ÍNDICE COMPLETO & ATUAÇÃO */}
+  <section aria-labelledby="heading-indice" class="relative bg-paper pb-[clamp(4.5rem,9vw,8.5rem)]">
+    <div class="shell">
+      <div class="rule-top flex items-baseline justify-between gap-4 py-4">
+        <h2 id="heading-indice" class="caption text-concrete">05 / 06 · Índice completo</h2>
+        <a href="/projetos" class="caption link-rule text-ink">Ver catálogo →</a>
+      </div>
+
+      <div>
+        {projects.map((entry, i) => <ProjectRow entry={entry} index={i + 1} />)}
+      </div>
+
+      <div class="mt-[clamp(4rem,8vw,7rem)] grid grid-cols-12 gap-y-6 border-t border-hairline pt-6 md:gap-x-6">
+        <div class="col-span-12 md:col-span-4">
+          <p class="caption text-concrete">Atuação em Pernambuco</p>
+          <p class="body-copy mt-3 max-w-[38ch] text-concrete">
+            Sede no Parnamirim, Recife. Atendemos projetos em outras cidades do estado com visitas
+            técnicas programadas desde o orçamento.
+          </p>
+        </div>
+        <div class="col-span-12 flex flex-col justify-between gap-6 md:col-span-7 md:col-start-6">
+          <ul class="flex flex-wrap gap-x-6 gap-y-3">
+            {
+              SERVICE_AREAS.map((area) => (
+                <li>
+                  <a href={`/atuacao/${area.slug}`} class="caption link-rule text-ink tap">
+                    {area.city} ↗
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <div>
+            <a href="/atuacao" class="caption link-rule text-concrete tap">
+              Como atendemos fora do Recife →
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="shell py-[clamp(4rem,8vw,8rem)]">
-    <div class="rule-top flex items-baseline justify-between gap-4 py-4">
-      <h2 class="caption">Serviços</h2>
-      <a href="/servicos" class="caption link-rule text-concrete">Ver detalhes ↗</a>
+  {/* 06 CONTATO — Full-bleed scroll-zoom closing architectural frame */}
+  <section
+    id="contato-home"
+    aria-labelledby="heading-contato"
+    class="relative flex min-h-[86svh] flex-col justify-between overflow-hidden bg-onyx pt-[clamp(2.5rem,5vw,4.5rem)] pb-[calc(4.25rem+env(safe-area-inset-bottom,0px))] md:py-[clamp(2.5rem,5vw,4.5rem)] text-paper"
+  >
+    <Image
+      src={casaBrutCover}
+      alt="Entrada monumental em concreto nervurado, muxarabi e porta monolítica da Casa BRUT"
+      data-zoom
+      class="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      widths={[960, 1600, 2400]}
+      sizes="100vw"
+      format="webp"
+      loading="lazy"
+      decoding="async"
+    />
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0"
+      style="background: linear-gradient(180deg, rgba(17,17,16,0.78) 0%, rgba(17,17,16,0.46) 45%, rgba(17,17,16,0.88) 100%);"
+    ></div>
+    <div data-axis aria-hidden="true" class="axis axis-light"></div>
+
+    <div class="shell relative z-10 flex items-baseline justify-between gap-4 border-t border-paper/20 pt-4">
+      <span class="caption text-paper/80">06 / 06 · Contato</span>
+      <span class="caption tabular-nums text-paper/75">08°03′S 34°52′W · Recife</span>
     </div>
-    <ul>
-      {
-        SERVICES.map((service) => (
-          <li class="border-b border-hairline py-6 sm:py-8">
-            <a
-              href="/servicos"
-              class="grid grid-cols-[2.2rem_1fr] items-baseline gap-x-4 sm:grid-cols-[3.5rem_1fr_1fr] sm:gap-6"
-            >
-              <span class="index text-concrete">{service.index}</span>
-              <span class="text-[clamp(1.3rem,2.3vw,1.9rem)] leading-[1.1] tracking-[-0.03em]">
-                {service.title}
-              </span>
-              <span class="body-copy col-span-2 mt-2 max-w-[36ch] text-concrete sm:col-span-1 sm:mt-0">
-                {service.body}
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-  <section class="shell pb-[clamp(4rem,8vw,8rem)]">
-    <div class="rule-top flex items-baseline justify-between gap-4 py-4">
-      <h2 class="caption">Atuação</h2>
-      <a href="/atuacao" class="caption link-rule text-concrete">Como trabalhamos ↗</a>
+
+    <div class="shell relative z-10 my-auto grid grid-cols-12 items-end gap-y-10 py-14 md:gap-x-6">
+      <div class="col-span-12 md:col-span-6">
+        <h2
+          id="heading-contato"
+          data-reveal
+          class="serif max-w-[14ch] text-[clamp(3rem,6.5vw,6rem)] leading-[0.94] tracking-[-0.025em] text-paper"
+        >
+          Comece com uma conversa.
+        </h2>
+        <p class="mt-5 max-w-[40ch] text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.5] text-paper/82">
+          Tem um terreno ou imóvel para transformar? Conte onde ele está e o que precisa mudar.
+        </p>
+      </div>
+
+      <div class="col-span-12 flex flex-col items-start gap-5 md:col-span-5 md:col-start-8">
+        <a
+          href={SITE.whatsappHref}
+          target="_blank"
+          rel="noopener"
+          class="pressable inline-flex items-center gap-3 border border-paper/40 bg-paper px-6 py-3.5 text-sm font-medium tracking-[-0.01em] text-ink transition-colors hover:bg-sand"
+        >
+          Falar no WhatsApp <span aria-hidden="true">→</span>
+        </a>
+        <p class="caption text-paper/70">
+          Resposta em até dois dias úteis · Atendimento com hora marcada no Parnamirim.
+        </p>
+        <a
+          href={`mailto:${SITE.email}`}
+          class="caption link-rule text-paper/85 tap"
+        >
+          {SITE.email} ↗
+        </a>
+      </div>
     </div>
-    <p class="body-copy max-w-[48ch] text-concrete">
-      Sede no Parnamirim, Recife. Além da capital, o estúdio atende projetos em outras cidades de
-      Pernambuco, com o deslocamento combinado antes de começar.
-    </p>
-    <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-      {
-        SERVICE_AREAS.map((area) => (
-          <li>
-            <a href={`/atuacao/${area.slug}`} class="caption link-rule text-concrete tap">
-              {area.city} ↗
-            </a>
-          </li>
-        ))
+
+    <div class="shell relative z-10 flex flex-wrap items-baseline justify-between gap-4 border-t border-paper/18 pt-4 pr-16">
+      <span class="caption text-paper/70">Trópikos Arquitetos · CAU/PE</span>
+      <span class="caption text-paper/70">{SITE.address.street} · {SITE.address.district}</span>
+    </div>
+  </section>
+
+  <script>
+    import { initCinematicScroll } from '@/scripts/cinematic-scroll';
+    import { initCurtainFx } from '@/scripts/curtain-fx';
+
+    const boot = () => {
+      initCinematicScroll();
+      const startFx = () => initCurtainFx();
+      const win = window as Window & {
+        requestIdleCallback?: (cb: IdleRequestCallback, opts?: IdleRequestOptions) => number;
+      };
+      if (typeof win.requestIdleCallback === 'function') {
+        win.requestIdleCallback(startFx, { timeout: 2000 });
+      } else {
+        window.setTimeout(startFx, 400);
       }
-    </ul>
-  </section>
-  <section class="shell py-[clamp(4rem,8vw,8rem)]">
-    <p class="caption text-concrete">Próximo passo</p>
-    <p class="mt-5 max-w-[22ch] text-[clamp(2rem,4.6vw,4.2rem)] leading-[0.95] tracking-[-0.045em]">
-      Tem um terreno ou um imóvel para transformar?
-    </p>
-    <a
-      href={SITE.whatsappHref}
-      target="_blank"
-      rel="noopener"
-      class="caption mt-8 inline-flex items-center gap-2 border-b border-hairline pb-1 transition-opacity hover:opacity-50 tap"
-    >
-      Falar no WhatsApp <span aria-hidden="true">↗</span>
-    </a>
-  </section>
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot, { once: true });
+    } else {
+      boot();
+    }
+  </script>
 </BaseLayout>

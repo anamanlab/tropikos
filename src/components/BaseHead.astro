@@ -104,7 +104,7 @@ const jsonLd = {
 ---
 
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
 <meta name="generator" content={Astro.generator} />
 <meta name="author" content={SITE.name} />
 <meta name="application-name" content={SITE.shortName} />
@@ -142,7 +142,9 @@ const jsonLd = {
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="mask-icon" href="/favicon.svg" color="#191919" />
 <link rel="manifest" href="/site.webmanifest" />
-<meta name="theme-color" content="#191919" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1ea" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111110" />
 <meta name="robots" content={robots} />
 
 <!-- Google Analytics 4 (gtag.js) + Consent Mode v2 (LGPD).
@@ -228,8 +230,9 @@ const jsonLd = {
   gtag('config', gaId, { send_page_view: true });
 </script>
 
+<Font cssVariable="--ff-serif" preload />
 <Font cssVariable="--ff-body" preload />
-<Font cssVariable="--ff-mono" />
+<Font cssVariable="--ff-mono" preload />
 
 <script is:inline type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} />
 <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

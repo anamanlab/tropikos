@@ -13,7 +13,7 @@ scope:
   - "Gerenciamento e Execução de Obra"
 summary: "Projeto de arquitetura comercial e interiores para clínica médica e estética no Recife, estruturando recepção com videowall e poltronas matelassê, hall de elevadores acolhedor, escadaria em mármore com lustre Sputnik e consultórios e salas de procedimentos equipados dentro das normas sanitárias."
 area: "185 m²"
-order: 10
+order: 8
 featured: false
 cover: "../../assets/projects/clinica-esthetica/01-cover.webp"
 coverAlt: "Recepção e sala de espera da clínica com videowall informativo, poltronas giratórias em couro bege matelassê, balcão em madeira e mármore verde, e cantinho de café gourmet"

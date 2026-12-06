@@ -13,7 +13,7 @@ scope:
   - "Detalhamento de Fachada e Interiores"
 summary: "Estudo conceitual autoral de residência contemporânea em concreto aparente ripado e laje nervurada, articulando pórticos monumentais, painéis em muxarabi, entrada com porta em mármore maciço, interiores com piso geométrico e ampla área de lazer posterior com piscina e solário."
 area: "420 m²"
-order: 4
+order: 1
 featured: true
 cover: "../../assets/projects/casa-brut/01-cover.webp"
 coverAlt: "Garagem e acesso social sob laje nervurada em concreto aparente com textura ripada, porta pivotante monumental em bloco de mármore claro e painéis em muxarabi"

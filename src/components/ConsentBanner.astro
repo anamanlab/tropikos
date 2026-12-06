@@ -5,36 +5,40 @@
 ---
 <div
   id="consent-banner"
-  class="fixed bottom-3 left-3 right-3 z-[60] hidden max-w-sm rounded-md border border-hairline bg-paper/95 p-3 text-ink shadow-sm backdrop-blur sm:left-auto sm:right-4"
+  class="consent-banner fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] left-3 right-3 z-[60] hidden rounded-md border border-hairline bg-paper/95 px-3 py-2.5 text-ink shadow-sm backdrop-blur sm:left-auto sm:right-4 sm:max-w-md sm:px-3.5"
   role="dialog"
   aria-labelledby="consent-banner-title"
 >
-  <p id="consent-banner-title" class="caption text-concrete">
-    Usamos cookies para medir acessos. Aceitar ou recusar?
-  </p>
-  <p data-consent-status class="caption text-concrete mt-2 hidden" role="status"></p>
-  <div class="mt-2 flex flex-wrap items-center gap-4">
-    <button
-      type="button"
-      data-consent="deny"
-      class="caption border-b border-hairline pb-0.5 transition-opacity hover:opacity-50 tap"
-    >
-      Recusar
-    </button>
-    <button
-      type="button"
-      data-consent="accept"
-      class="caption border-b border-hairline pb-0.5 transition-opacity hover:opacity-50 tap"
-    >
-      Aceitar
-    </button>
-    <button
-      type="button"
-      data-consent="close"
-      class="caption link-rule text-concrete hidden tap"
-    >
-      Fechar
-    </button>
+  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 sm:gap-x-4">
+    <div class="min-w-0">
+      <p id="consent-banner-title" class="caption text-concrete">
+        Cookies de acesso.
+      </p>
+      <p data-consent-status class="caption text-concrete mt-1 hidden" role="status"></p>
+    </div>
+    <div class="flex shrink-0 items-center gap-3.5">
+      <button
+        type="button"
+        data-consent="deny"
+        class="pressable caption border-b border-hairline pb-0.5 transition-opacity hover:opacity-50 tap"
+      >
+        Recusar
+      </button>
+      <button
+        type="button"
+        data-consent="accept"
+        class="pressable caption border-b border-ink/70 pb-0.5 text-ink transition-opacity hover:opacity-50 tap"
+      >
+        Aceitar
+      </button>
+      <button
+        type="button"
+        data-consent="close"
+        class="pressable caption link-rule text-concrete hidden tap"
+      >
+        Fechar
+      </button>
+    </div>
   </div>
 </div>
 
@@ -56,8 +60,12 @@
       return choice === 'accept' ? 'Analytics aceito' : 'Analytics recusado';
     }
 
+    var hideTimer = 0;
+
     function show(nextMode) {
+      window.clearTimeout(hideTimer);
       mode = nextMode;
+      banner.removeAttribute('data-closing');
       banner.classList.remove('hidden');
       if (mode === 'revisit') {
         title.textContent = 'Preferências de cookie';
@@ -66,7 +74,7 @@
         closeBtn.classList.remove('hidden');
         acceptBtn.focus();
       } else {
-        title.textContent = 'Usamos cookies para medir acessos. Aceitar ou recusar?';
+        title.textContent = 'Cookies de acesso.';
         status.classList.add('hidden');
         closeBtn.classList.add('hidden');
         if (floatBtn) floatBtn.classList.add('hidden');
@@ -75,9 +83,14 @@
 
     function hide() {
       mode = 'closed';
-      banner.classList.add('hidden');
-      if (floatBtn) floatBtn.classList.remove('hidden');
-      if (trigger && document.contains(trigger)) trigger.focus();
+      banner.setAttribute('data-closing', 'true');
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(function () {
+        banner.classList.add('hidden');
+        banner.removeAttribute('data-closing');
+        if (floatBtn) floatBtn.classList.remove('hidden');
+        if (trigger && document.contains(trigger)) trigger.focus();
+      }, 210);
     }
 
     function announce(message) {
@@ -123,3 +136,33 @@
     if (!consent.get()) show('first-visit');
   })();
 </script>
+
+<style>
+  .consent-banner {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 220ms var(--ease-out),
+      transform 240ms var(--ease-out);
+  }
+  .consent-banner[data-closing='true'] {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 180ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+  @starting-style {
+    .consent-banner {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .consent-banner,
+    .consent-banner[data-closing='true'] {
+      transform: none !important;
+      transition: opacity 150ms ease;
+    }
+  }
+</style>

@@ -14,8 +14,8 @@ scope:
 summary: "Reforma integral de bangalô costeiro na Praia dos Carneiros, integrando deck sob pergolado de madeira com piscina privativa em pastilha azul, área gourmet com azulejos geométricos, suíte com forro inclinado em madeira e recantos de descanso acolhidos pela paisagem dos coqueirais."
 area: "210 m²"
 photography: "Walter Dias"
-order: 1
-featured: true
+order: 11
+featured: false
 cover: "../../assets/projects/bangalo-60-carneiros/01-cover.webp"
 coverAlt: "Deck sob pergolado em madeira com cobertura em vidro, piscina privativa em pastilhas azuis, poltronas em corda náutica amarela e vermelha, e redes integradas ao jardim tropical"
 gallery:

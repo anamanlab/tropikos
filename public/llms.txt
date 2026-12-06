@@ -64,18 +64,18 @@ Onde há obra concluída: Recife (Apartamento Rosarinho), Gravatá (Casa Centro 
 
 Por ordem do catálogo. Cada página traz escopo, área, ano, local e fotografia.
 
-- Bangalô 60 Carneiros (Praia dos Carneiros, Tamandaré, PE): https://tropikos.com.br/projetos/bangalo-60-carneiros
-- Apartamento Rosarinho (Recife, PE): https://tropikos.com.br/projetos/apartamento-rosarinho
-- Casa Centro Gravatá (Gravatá, PE): https://tropikos.com.br/projetos/casa-gravata
 - Casa BRUT (Recife, PE): https://tropikos.com.br/projetos/casa-brut
-- Apartamento Edf Diva (Recife, PE): https://tropikos.com.br/projetos/apartamento-edf-diva
-- Bangalô 48 Carneiros (Praia dos Carneiros, Tamandaré, PE): https://tropikos.com.br/projetos/bangalo-48-carneiros
-- Apartamento Graças (Recife, PE): https://tropikos.com.br/projetos/apartamento-gracas
-- Casa Ipubi (Ipubi, PE): https://tropikos.com.br/projetos/casa-ipubi
 - Casas Geminadas Condomínio (Gravatá, PE): https://tropikos.com.br/projetos/casas-geminadas-condominio
-- Clínica Esthetica (Recife, PE): https://tropikos.com.br/projetos/clinica-esthetica
-- Casa em Bonito (Bonito, PE): https://tropikos.com.br/projetos/casa-bonito
+- Casa Ipubi (Ipubi, PE): https://tropikos.com.br/projetos/casa-ipubi
+- Apartamento Edf Diva (Recife, PE): https://tropikos.com.br/projetos/apartamento-edf-diva
+- Apartamento Graças (Recife, PE): https://tropikos.com.br/projetos/apartamento-gracas
 - Casa Ouricuri (Ouricuri, PE): https://tropikos.com.br/projetos/casa-ouricuri
+- Apartamento Rosarinho (Recife, PE): https://tropikos.com.br/projetos/apartamento-rosarinho
+- Clínica Esthetica (Recife, PE): https://tropikos.com.br/projetos/clinica-esthetica
+- Casa Centro Gravatá (Gravatá, PE): https://tropikos.com.br/projetos/casa-gravata
+- Casa em Bonito (Bonito, PE): https://tropikos.com.br/projetos/casa-bonito
+- Bangalô 60 Carneiros (Praia dos Carneiros, Tamandaré, PE): https://tropikos.com.br/projetos/bangalo-60-carneiros
+- Bangalô 48 Carneiros (Praia dos Carneiros, Tamandaré, PE): https://tropikos.com.br/projetos/bangalo-48-carneiros
 
 ## Como começar um projeto
 

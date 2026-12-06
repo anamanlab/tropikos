@@ -17,22 +17,33 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 
-  // Self-hosted at build time. A single weight across the whole range is
-  // the signature of the system: hierarchy comes from scale, not weight.
+  // Self-hosted at build time via Astro Fonts API:
+  // Instrument Serif for architectural editorial display,
+  // Geist (400/500) for calm body & UI clarity,
+  // Geist Mono for coordinates, specs, and live studio telemetry.
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Inter',
-      cssVariable: '--ff-body',
+      name: 'Instrument Serif',
+      cssVariable: '--ff-serif',
       weights: ['400'],
       styles: ['normal'],
       subsets: ['latin', 'latin-ext'],
     },
     {
       provider: fontProviders.google(),
-      name: 'JetBrains Mono',
+      name: 'Geist',
+      cssVariable: '--ff-body',
+      weights: ['400', '500'],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Geist Mono',
       cssVariable: '--ff-mono',
       weights: ['400'],
+      styles: ['normal'],
       subsets: ['latin', 'latin-ext'],
     },
   ],

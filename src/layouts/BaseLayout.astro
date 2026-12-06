@@ -14,9 +14,10 @@ interface Props {
   image?: string;
   footer?: boolean;
   robots?: string;
+  heroDark?: boolean;
 }
 
-const { title, description, image, footer = true, robots } = Astro.props;
+const { title, description, image, footer = true, robots, heroDark = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -33,7 +34,7 @@ const { title, description, image, footer = true, robots } = Astro.props;
       Pular para o conteúdo
     </a>
 
-    <Header />
+    <Header heroDark={heroDark} />
     <main id="main">
       <slot />
     </main>

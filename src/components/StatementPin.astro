@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import casaBrutFacade from '@/assets/projects/casa-brut/02-fachada-poente.webp';
+import edfDivaCover from '@/assets/projects/apartamento-edf-diva/cover.jpg';
+import gracasCover from '@/assets/projects/apartamento-gracas/01-cover.webp';
+---
+
+<section
+  id="manifesto"
+  data-pin="statement"
+  aria-label="Manifesto arquitetônico"
+  class="relative h-[100svh] overflow-hidden bg-paper text-ink"
+>
+  <div
+    data-pin-inner
+    class="relative flex h-full flex-col justify-between overflow-hidden pt-[var(--header-y)] pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:py-[var(--header-y)]"
+  >
+    <div data-axis aria-hidden="true" class="axis axis-stone"></div>
+
+    <div data-st-fade class="shell relative z-10 flex items-baseline justify-between gap-4">
+      <span class="caption text-concrete">01 / 06 · Manifesto</span>
+      <span class="caption text-concrete">Parnamirim, Recife</span>
+    </div>
+
+    <div data-st-fade class="shell relative z-10 my-auto max-w-[90rem]">
+      <p
+        class="serif text-[clamp(1.95rem,5.4vw,5.4rem)] leading-[1.06] tracking-[-0.025em] text-ink"
+      >
+        Não desenhamos para a
+        <Image
+          src={casaBrutFacade}
+          alt="Fachada brutalista em concreto ripado da Casa BRUT com jardim tropical"
+          data-st-pill
+          class="pill-img"
+          widths={[240, 480]}
+          sizes="16vw"
+          format="webp"
+          loading="eager"
+          decoding="async"
+        />
+        foto. Projetamos para o
+        <Image
+          src={edfDivaCover}
+          alt="Marcenaria autoral e iluminação indireta no Apartamento Edf Diva"
+          class="pill-img-s"
+          widths={[240, 480]}
+          sizes="12vw"
+          format="webp"
+          loading="lazy"
+          decoding="async"
+        />
+        clima, a luz e a
+        <Image
+          src={gracasCover}
+          alt="Laje nervurada em concreto aparente do Apartamento Graças"
+          class="pill-img-m"
+          widths={[240, 480]}
+          sizes="14vw"
+          format="webp"
+          loading="lazy"
+          decoding="async"
+        />
+        obra de pé.
+      </p>
+    </div>
+
+    <div
+      data-st-fade
+      class="shell relative z-10 grid grid-cols-12 items-end gap-y-4 border-t border-hairline pt-5 md:gap-x-6"
+    >
+      <div class="caption col-span-12 md:col-span-4">
+        <span class="block text-ink">Do traço ao canteiro</span>
+        <span class="block text-concrete">Arquitetura, interiores e execução</span>
+      </div>
+      <p class="body-copy col-span-12 max-w-[44ch] pr-14 text-concrete md:col-span-5 md:col-start-7 md:pr-0">
+        Reunimos desenho e obra no mesmo time para que nenhuma decisão se perca entre a prancha e a
+        entrega das chaves.
+      </p>
+      <span
+        class="caption col-span-12 hidden pr-16 text-right text-concrete md:col-span-2 md:col-start-11 md:block"
+      >
+        MANIFESTO.TXT
+      </span>
+    </div>
+
+    {/* Full-bleed expanding architectural layer revealed from the first pill via GSAP ScrollTrigger */}
+    <div
+      data-st-layer
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 z-20 overflow-hidden bg-onyx"
+      style="visibility: hidden;"
+    >
+      <Image
+        src={casaBrutFacade}
+        alt=""
+        data-st-layer-img
+        class="absolute max-w-none object-cover"
+        widths={[1000, 1600, 2200]}
+        sizes="100vw"
+        format="webp"
+        loading="eager"
+        decoding="async"
+      />
+      <div
+        data-st-shade
+        class="absolute inset-0"
+        style="background: linear-gradient(180deg, rgba(17,17,16,0.62) 0%, rgba(17,17,16,0.28) 38%, rgba(17,17,16,0.72) 100%);"
+      ></div>
+      <div
+        data-st-over
+        class="shell relative z-10 flex h-full flex-col justify-between pt-[var(--header-y)] pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:py-[var(--header-y)] text-paper"
+        style="opacity: 0;"
+      >
+        <div class="flex items-baseline justify-between gap-4">
+          <span class="caption text-paper/85">Casa BRUT · Recife, PE</span>
+          <span class="caption text-paper/75">Concreto ripado · 420 m²</span>
+        </div>
+
+        <p
+          class="serif max-w-[18ch] text-[clamp(2.5rem,5.8vw,5.6rem)] leading-[1.02] tracking-[-0.025em] text-paper"
+        >
+          O projeto não termina no papel.{' '}
+          <span class="text-paper/70">Ele se constrói na obra.</span>
+        </p>
+
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-t border-paper/20 pt-4 pr-16">
+          <span class="caption text-paper/75">
+            Orientação solar · Ventilação cruzada · Matéria honesta · Presença no canteiro
+          </span>
+          <span class="caption text-paper/85">CASA_BRUT.JPG</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

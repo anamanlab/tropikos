@@ -14,8 +14,8 @@ scope:
 summary: "Projeto de interiores no bairro do Rosarinho, integrando living panorâmico para o skyline do Recife, sala de jantar com marcenaria sob medida e nichos de arte popular, cozinha linear em laca azul e área íntima com iluminação indireta acolhedora."
 area: "135 m²"
 photography: "Fotografia Oficial Trópikos"
-order: 2
-featured: true
+order: 7
+featured: false
 cover: "../../assets/projects/apartamento-rosarinho/01-cover.webp"
 coverAlt: "Living integrado com cortina de vidro e vista panorâmica para o Recife, poltrona em couro caramelo, sofá cinza e galeria de arte"
 gallery:

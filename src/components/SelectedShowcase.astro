@@ -1,0 +1,166 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import casaBrutPool from '@/assets/projects/casa-brut/06-piscina-concreto.webp';
+import geminadasPalm from '@/assets/projects/casas-geminadas-condominio/02-pergola-garagem.webp';
+import ipubiPatio from '@/assets/projects/casa-ipubi/04-detalhe-cobogo.webp';
+import edfDivaLinen from '@/assets/projects/apartamento-edf-diva/02.jpg';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+
+// Curated exterior & nature-infused plates matched to their native aspect ratios
+// for razor-sharp Retina detail and organic harmony with the linen-breeze hover.
+const plateOverrides: Record<
+  string,
+  {
+    src: ImageMetadata;
+    alt: string;
+    aspectClass: string;
+    note: string;
+  }
+> = {
+  'casa-brut': {
+    src: casaBrutPool,
+    alt: 'Casa BRUT: fachada brutalista em concreto aparente, brise em madeira, vegetação suspensa e piscina',
+    aspectClass: 'aspect-[16/10]',
+    note: 'Concreto aparente · Brise · Piscina',
+  },
+  'casas-geminadas-condominio': {
+    src: geminadasPalm,
+    alt: 'Casas Geminadas Condomínio: pórtico terracota, cobogó curvo em tijolo cerâmico e palmeira tropical',
+    aspectClass: 'aspect-[5/4]',
+    note: 'Pórtico terracota · Cobogó curvo',
+  },
+  'casa-ipubi': {
+    src: ipubiPatio,
+    alt: 'Casa Ipubi: pátio interno com piscina, arbusto florido em rosa, gramado, passarela em balanço e volume do segundo pavimento com cobogó branco geométrico',
+    aspectClass: 'aspect-square',
+    note: 'Cobogó branco · Pátio · Piscina',
+  },
+  'apartamento-edf-diva': {
+    src: edfDivaLinen,
+    alt: 'Apartamento Edf Diva: suíte em travertino, cortinas de linho translúcido, floreira de costelas-de-adão e treliça de madeira',
+    aspectClass: 'aspect-[5/4]',
+    note: 'Travertino · Linho · Treliça 3D',
+  },
+};
+
+const slots = [
+  {
+    gridClass: 'md:col-span-7 md:col-start-1',
+    float: 45,
+    sizes: '(min-width: 768px) 56vw, 94vw',
+  },
+  {
+    gridClass: 'md:col-span-5 md:col-start-8 md:mt-36',
+    float: 135,
+    sizes: '(min-width: 768px) 42vw, 94vw',
+  },
+  {
+    gridClass: 'md:col-span-5 md:col-start-2 md:mt-4',
+    float: 85,
+    sizes: '(min-width: 768px) 42vw, 94vw',
+  },
+  {
+    gridClass: 'md:col-span-5 md:col-start-8 md:mt-28',
+    float: 165,
+    sizes: '(min-width: 768px) 42vw, 94vw',
+  },
+];
+---
+
+<section
+  id="projetos-selecionados"
+  aria-labelledby="heading-projetos"
+  class="surface-sand relative overflow-x-clip py-[clamp(4.5rem,9vw,9.5rem)]"
+>
+  <div data-axis aria-hidden="true" class="axis axis-stone"></div>
+
+  <div class="shell relative z-10">
+    <div class="flex items-baseline justify-between gap-4 border-t border-hairline pt-4">
+      <span class="caption text-concrete">02 / 06 · Projetos selecionados</span>
+      <span class="caption text-concrete">({String(projects.length).padStart(2, '0')})</span>
+    </div>
+
+    <div class="mt-[clamp(3rem,6vw,5.5rem)] grid grid-cols-12 items-end gap-y-6 md:gap-x-6">
+      <h2
+        id="heading-projetos"
+        data-reveal
+        class="serif col-span-12 text-[clamp(3rem,6.6vw,6.2rem)] leading-[0.94] tracking-[-0.025em] md:col-span-7"
+      >
+        Projetos<br />selecionados.
+      </h2>
+      <div class="col-span-12 flex md:col-span-4 md:col-start-9 md:justify-end">
+        <a href="/projetos" class="caption link-rule pressable text-ink tap">
+          Todos os projetos →
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-[clamp(3rem,6vw,5.5rem)] grid grid-cols-1 gap-y-16 md:grid-cols-12 md:gap-x-6 md:gap-y-24">
+      {
+        projects.map((entry, idx) => {
+          const slot = slots[idx] ?? slots[0];
+          const override = plateOverrides[entry.id];
+          const { title, location, year, area, typology, cover, coverAlt } = entry.data;
+          const imgSrc = override?.src ?? cover;
+          const imgAlt = override?.alt ?? coverAlt ?? title;
+          const aspectClass = override?.aspectClass ?? 'aspect-[4/3]';
+          const note = override?.note ?? typology;
+
+          return (
+            <a
+              href={`/projetos/${entry.id}`}
+              data-float={slot.float}
+              class:list={['showcase-card group block', slot.gridClass]}
+            >
+              <div class:list={['showcase-media w-full', aspectClass]}>
+                {imgSrc ? (
+                  <Image
+                    src={imgSrc}
+                    alt={imgAlt}
+                    data-curtain-img
+                    data-reveal-img
+                    class="h-full w-full object-cover"
+                    widths={[960, 1440, 1920]}
+                    sizes={slot.sizes}
+                    quality={92}
+                    format="webp"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div class="flex h-full w-full items-center justify-center bg-onyx/10 text-concrete">
+                    <span class="caption">Fotografia em breve</span>
+                  </div>
+                )}
+              </div>
+
+              <div class="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 class="serif inline-flex items-baseline gap-2.5 text-[clamp(1.65rem,2.4vw,2.25rem)] leading-[1.08] tracking-[-0.02em] text-ink transition-opacity duration-200 group-hover:opacity-70">
+                  <span>{title}</span>
+                  <span
+                    aria-hidden="true"
+                    class="showcase-arrow font-mono text-[0.75rem] text-concrete"
+                  >
+                    →
+                  </span>
+                </h3>
+                <span class="caption text-ink/80">{note}</span>
+              </div>
+
+              <p class="caption mt-1.5 tabular-nums text-concrete">
+                {location} · {year}
+                {area ? ` · ${area}` : ` · ${typology}`}
+              </p>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

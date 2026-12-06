@@ -13,8 +13,8 @@ scope:
   - "Curadoria de Arte Popular Brasileira"
 summary: "Projeto de interiores no Edifício Diva unindo parede divisória em cobogó cerâmico terracota, estante linear com iluminação em LED e arte popular brasileira, mesa de jantar escultural em pedra perfurada, suíte com painel em treliça tridimensional e banheiro esculpido em mármore rosso travertino."
 area: "145 m²"
-order: 5
-featured: false
+order: 4
+featured: true
 cover: "../../assets/projects/apartamento-edf-diva/cover.jpg"
 coverAlt: "Estante linear da sala de estar com rack suspenso em madeira nogueira, prateleiras retroiluminadas com cerâmica popular brasileira e plantas pendentes, e tapete ondulado orgânico"
 gallery:

@@ -14,7 +14,7 @@ scope:
 summary: "Intervenção de interiores e ambientação em bangalô de veraneio na Praia dos Carneiros, com terraço gourmet sob pergolado rústico, piscina privativa com iluminação cênica crepuscular, rede artesanal colorida e lounge com peças em cerâmica regional e fibras naturais."
 area: "195 m²"
 photography: "Walter Dias"
-order: 6
+order: 12
 featured: false
 cover: "../../assets/projects/bangalo-48-carneiros/01-cover.webp"
 coverAlt: "Vista crepuscular completa da fachada chalé do Bangalô 48, com piscina privativa iluminada em azul, deck e terraço gourmet acolhedores"

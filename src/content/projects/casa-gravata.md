@@ -14,8 +14,8 @@ scope:
 summary: "Reforma de residência urbana no centro histórico de Gravatá, unindo a preservação de pisos em ladrilho hidráulico floral e soleiras em mármore à introdução de cozinha contemporânea em verde sálvia, pérgola lateral com cobogós cerâmicos e acolhedores ambientes de convivência."
 area: "260 m²"
 photography: "Walter Dias"
-order: 3
-featured: true
+order: 9
+featured: false
 cover: "../../assets/projects/casa-gravata/01-cover.webp"
 coverAlt: "Cozinha contemporânea com marcenaria planejada em verde sálvia, puxadores triangulares em madeira, bancada em granito escuro e armários aéreos em vidro canelado"
 gallery:

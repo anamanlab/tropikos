@@ -13,8 +13,8 @@ scope:
   - "Modelagem 3D e Renders 4K"
 summary: "Residência contemporânea no Sertão do Araripe pernambucano, articulando passarela em balanço sobre espelho d'água, pátio interno com piscina e cobogó branco geométrico, living com mobiliário curvo orgânico, galeria com jardim de inverno escultural e espaço gourmet com ilha em mármore."
 area: "380 m²"
-order: 8
-featured: false
+order: 3
+featured: true
 cover: "../../assets/projects/casa-ipubi/01-cover.webp"
 coverAlt: "Passarela em balanço com piso claro margeando a piscina e espelho d'água, com poltrona de madeira e palhinha, vasos com folhagens e caixilharia envidraçada do piso ao teto"
 gallery:

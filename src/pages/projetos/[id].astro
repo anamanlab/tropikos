@@ -183,13 +183,13 @@ const indexLabel = String(position + 1).padStart(2, '0');
       </a>
     </section>
 
-    <section class="inverse relative isolate overflow-hidden">
+    <section class="inverse group relative isolate overflow-hidden">
       {
         next.data.cover && (
           <Image
             src={next.data.cover}
             alt={next.data.coverAlt ?? ''}
-            class="absolute inset-0 -z-10 h-full w-full object-cover"
+            class="hover-zoom-img absolute inset-0 -z-10 h-full w-full object-cover"
             widths={[800, 1200, 1600, 2000]}
             sizes="100vw"
             format="webp"
@@ -201,7 +201,7 @@ const indexLabel = String(position + 1).padStart(2, '0');
       <div class="scrim absolute inset-0 -z-10" aria-hidden="true"></div>
       <a
         href={`/projetos/${next.id}`}
-        class="shell group relative flex min-h-[60svh] flex-col justify-between py-[var(--header-y)]"
+        class="shell relative flex min-h-[60svh] flex-col justify-between py-[var(--header-y)]"
       >
         <div class="flex items-start justify-between gap-4">
           <span class="caption text-paper">Próximo projeto</span>

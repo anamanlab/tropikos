@@ -13,8 +13,8 @@ scope:
   - "Design de Interiores e Áreas Externas"
 summary: "Projeto de casas geminadas com fachada marcada por pórtico contínuo terracota e coroamento sinuoso em cobogó de tijolo aparente, integrando interiores com piso em ladrilho hidráulico geométrico, marcenaria em palhinha, living com painel em madeira e varanda gourmet voltada para o gramado."
 area: "520 m² (total)"
-order: 9
-featured: false
+order: 2
+featured: true
 cover: "../../assets/projects/casas-geminadas-condominio/01-cover.webp"
 coverAlt: "Entrada e garagem com pórtico contemporâneo em tom terracota sob volume superior orgânico com cobogó curvo ondulante em tijolo cerâmico vazado e vegetação tropical"
 gallery:

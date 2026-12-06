@@ -8,45 +8,44 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 
 <div
   id="menu-overlay"
-  class="menu-overlay fixed inset-0 z-50 flex flex-col overflow-y-auto bg-paper text-ink"
+  class="menu-overlay fixed inset-0 z-50 flex h-[100dvh] flex-col overflow-y-auto overscroll-contain bg-paper text-ink"
   role="dialog"
   aria-modal="true"
   aria-label="Menu principal"
   hidden
 >
   <div
-    class="shell grid grid-cols-[1fr_auto_1fr] items-center gap-3 pt-[var(--header-y)] sm:gap-6"
+    class="shell grid grid-cols-[1fr_auto_1fr] items-center gap-3 pt-[calc(var(--header-y)+env(safe-area-inset-top,0px))] sm:gap-6"
   >
-    <p class="caption col-start-1 hidden items-baseline gap-1.5 tabular-nums sm:flex">
-      <span data-clock="rec" data-timezone={SITE.timezone}>--:--:--</span>
-      <span class="text-concrete">{SITE.cityCode}</span>
+    <p class="caption col-start-1 hidden text-concrete sm:block">
+      {SITE.city} — {SITE.state}
     </p>
     <a
       href="/"
       aria-label="Trópikos Arquitetos — página inicial"
-      class="col-start-2 justify-self-center transition-opacity hover:opacity-70"
+      class="pressable col-start-2 justify-self-center transition-opacity hover:opacity-70"
     >
       <Logo
         variant="horizontal"
         color="color"
-        class="h-auto w-[180px] sm:w-[220px]"
+        class="h-auto w-[165px] sm:w-[200px]"
         decorative
       />
     </a>
     <button
       type="button"
       data-menu-close
-      class="body-copy tap col-start-3 cursor-pointer justify-self-end px-1 -mx-1"
+      class="caption pressable tap col-start-3 cursor-pointer justify-self-end border-b border-current/45 pb-0.5 hover:border-current"
     >
       Fechar
     </button>
   </div>
 
-  <nav class="shell mt-[clamp(3rem,9vh,7rem)]" aria-label="Principal">
+  <nav class="shell mt-[clamp(2.5rem,8vh,6.5rem)]" aria-label="Principal">
     <ul>
       {
         NAV_LINKS.map((link) => (
-          <li>
+          <li class="menu-item">
             <a
               href={link.href}
               class="menu-link group"
@@ -62,7 +61,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     </ul>
   </nav>
 
-  <div class="mt-auto shell flex flex-col gap-8 pb-[var(--gutter)] pt-16">
+  <div class="mt-auto shell flex flex-col gap-8 pb-[calc(var(--gutter)+env(safe-area-inset-bottom,0px))] pt-14">
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
       <div>
         <p class="caption text-concrete mb-2">Escritório</p>
@@ -102,27 +101,46 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   .menu-overlay {
     opacity: 0;
     visibility: hidden;
-    transition: opacity 320ms ease, visibility 320ms ease;
+    transition:
+      opacity 260ms var(--ease-out),
+      visibility 0s linear 260ms;
   }
   .menu-overlay[data-open] {
     opacity: 1;
     visibility: visible;
+    transition:
+      opacity 320ms var(--ease-out),
+      visibility 0s;
   }
-  .menu-overlay[data-open] .menu-link {
-    animation: rise 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  /* Interruptible CSS transitions (no keyframes): asymmetric enter/exit */
+  .menu-item {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 180ms var(--ease-out),
+      transform 180ms var(--ease-out);
   }
-  .menu-overlay[data-open] li:nth-child(2) .menu-link {
-    animation-delay: 40ms;
+  .menu-overlay[data-open] .menu-item {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 340ms var(--ease-out),
+      transform 380ms var(--ease-out);
   }
-  .menu-overlay[data-open] li:nth-child(3) .menu-link {
-    animation-delay: 80ms;
+  .menu-overlay[data-open] .menu-item:nth-child(2) {
+    transition-delay: 35ms;
   }
-  .menu-overlay[data-open] li:nth-child(4) .menu-link {
-    animation-delay: 120ms;
+  .menu-overlay[data-open] .menu-item:nth-child(3) {
+    transition-delay: 70ms;
   }
-  .menu-overlay[data-open] li:nth-child(5) .menu-link {
-    animation-delay: 160ms;
+  .menu-overlay[data-open] .menu-item:nth-child(4) {
+    transition-delay: 105ms;
   }
+  .menu-overlay[data-open] .menu-item:nth-child(5) {
+    transition-delay: 140ms;
+  }
+
   .menu-link[aria-current='page'] .menu-link-label {
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -131,26 +149,29 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   .menu-link[aria-current='page'] .caption {
     color: var(--color-ink);
   }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(18px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-item {
+      transform: none !important;
+      transition: opacity 180ms ease !important;
+      transition-delay: 0s !important;
     }
   }
 </style>
 
 <script>
   const overlay = document.querySelector<HTMLElement>('#menu-overlay');
-  const trigger = document.querySelector<HTMLButtonElement>('[data-menu-trigger]');
+  const triggers = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-menu-trigger]'),
+  );
   const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
   const firstLink = overlay?.querySelector<HTMLAnchorElement>('[data-menu-link]');
-  const pageRegions = ['header', 'main', 'footer']
+  const pageRegions = ['header', 'main', 'footer', '[data-floating-bar]']
     .map((selector) => document.querySelector<HTMLElement>(selector))
     .filter((el): el is HTMLElement => Boolean(el));
+
+  let lastTrigger: HTMLButtonElement | null = null;
+  let hideTimer = 0;
 
   function setPageInert(value: boolean) {
     pageRegions.forEach((region) => {
@@ -159,14 +180,14 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     });
   }
 
-  function openMenu() {
-    if (!overlay || !trigger) return;
+  function openMenu(trigger: HTMLButtonElement) {
+    if (!overlay) return;
+    window.clearTimeout(hideTimer);
+    lastTrigger = trigger;
     overlay.hidden = false;
-    trigger.setAttribute('aria-expanded', 'true');
+    triggers.forEach((btn) => btn.setAttribute('aria-expanded', 'true'));
     document.body.dataset.menuOpen = '';
     setPageInert(true);
-    // Make the dialog visible before moving focus into it. Focusing while the
-    // overlay is still `visibility: hidden` leaves focus on the document body.
     requestAnimationFrame(() => {
       overlay.setAttribute('data-open', '');
       requestAnimationFrame(() => firstLink?.focus({ preventScroll: true }));
@@ -174,18 +195,19 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   }
 
   function closeMenu() {
-    if (!overlay || !trigger) return;
+    if (!overlay) return;
     overlay.removeAttribute('data-open');
-    trigger.setAttribute('aria-expanded', 'false');
+    triggers.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
     delete document.body.dataset.menuOpen;
     setPageInert(false);
-    window.setTimeout(() => {
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(() => {
       overlay.hidden = true;
-      trigger.focus({ preventScroll: true });
-    }, 320);
+      (lastTrigger ?? triggers[0])?.focus({ preventScroll: true });
+    }, 260);
   }
 
-  trigger?.addEventListener('click', openMenu);
+  triggers.forEach((btn) => btn.addEventListener('click', () => openMenu(btn)));
   closeBtn?.addEventListener('click', closeMenu);
   overlay?.querySelectorAll('[data-menu-link]').forEach((link) => {
     link.addEventListener('click', () => {

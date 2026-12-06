@@ -1,74 +1,155 @@
 ---
 import Logo from '@/components/Logo.astro';
-import { SITE } from '@/site.config';
+import { NAV_LINKS } from '@/site.config';
+
+interface Props {
+  heroDark?: boolean;
+}
+
+const { heroDark = false } = Astro.props;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+const desktopLinks = NAV_LINKS.filter((l) => ['/projetos', '/estudio', '/contato'].includes(l.href));
 ---
 
 <header
-  class="absolute inset-x-0 top-0 z-30 shell grid grid-cols-[1fr_auto_1fr] items-center gap-3 pt-[var(--header-y)] sm:gap-6"
+  class:list={[
+    'absolute inset-x-0 top-0 z-30 shell flex items-center justify-between gap-4 pt-[calc(var(--header-y)+env(safe-area-inset-top,0px))]',
+    heroDark ? 'text-paper' : 'text-ink',
+  ]}
 >
-  <div class="flex items-start gap-[clamp(1rem,2.4vw,2rem)]" aria-label="Hora em Recife e Paris">
-    <p class="caption flex items-baseline gap-1.5 tabular-nums">
-      <span data-clock="rec" data-timezone={SITE.timezone}>--:--:--</span>
-      <span class="text-concrete">{SITE.cityCode}</span>
-    </p>
-    <p class="caption hidden items-baseline gap-1.5 tabular-nums sm:flex">
-      <span data-clock="par" data-timezone={SITE.timezoneAlt}>--:--:--</span>
-      <span class="text-concrete" title="Paris">{SITE.cityCodeAlt}</span>
-    </p>
-  </div>
-
   <a
     href="/"
     aria-label="Trópikos Arquitetos — página inicial"
-    class="justify-self-center transition-opacity hover:opacity-70"
+    class="pressable transition-opacity hover:opacity-75"
   >
     <Logo
       variant="horizontal"
-      color="color"
-      class="hidden h-auto w-[180px] sm:block"
+      color={heroDark ? 'white' : 'color'}
+      class="hidden h-auto w-[150px] sm:block"
       decorative
     />
-    <Logo variant="symbol" color="color" class="h-14 w-14 sm:hidden" decorative />
+    <Logo
+      variant="symbol"
+      color={heroDark ? 'white' : 'color'}
+      class="h-11 w-11 sm:hidden"
+      decorative
+    />
   </a>
 
-  <button
-    type="button"
-    data-menu-trigger
-    aria-expanded="false"
-    aria-controls="menu-overlay"
-    class="body-copy tap cursor-pointer justify-self-end px-1 -mx-1"
-  >
-    Menu
-  </button>
+  <div class="flex items-center gap-7">
+    <nav aria-label="Navegação rápida" class="hidden items-center gap-6 lg:flex">
+      {
+        desktopLinks.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isCurrent(link.href) ? 'page' : undefined}
+            class:list={[
+              'caption tap transition-opacity duration-200 hover:opacity-65',
+              isCurrent(link.href) && 'border-b border-current pb-0.5',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <button
+      type="button"
+      data-menu-trigger
+      aria-expanded="false"
+      aria-controls="menu-overlay"
+      class="caption pressable tap cursor-pointer border-b border-current/45 pb-0.5 hover:border-current"
+    >
+      Menu
+    </button>
+  </div>
 </header>
 
+{/* Scroll-up floating architectural glass navigation bar */}
+<div data-floating-bar class="floating-bar" aria-label="Navegação flutuante">
+  <a
+    href="/"
+    aria-label="Trópikos Arquitetos — página inicial"
+    class="pressable flex items-center gap-2.5 transition-opacity hover:opacity-75"
+  >
+    <Logo variant="symbol" color="white" class="h-7 w-7" decorative />
+    <span class="caption hidden text-paper sm:inline">Trópikos</span>
+  </a>
+
+  <div class="flex items-center gap-6">
+    <nav aria-label="Atalhos" class="hidden items-center gap-6 md:flex">
+      {
+        desktopLinks.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isCurrent(link.href) ? 'page' : undefined}
+            class:list={[
+              'caption tap text-paper/85 transition-opacity duration-200 hover:text-paper',
+              isCurrent(link.href) && 'border-b border-paper text-paper',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <button
+      type="button"
+      data-menu-trigger
+      aria-expanded="false"
+      aria-controls="menu-overlay"
+      class="caption pressable tap cursor-pointer border border-paper/30 px-3 py-1 text-paper hover:border-paper/75"
+    >
+      Menu
+    </button>
+  </div>
+</div>
+
 <script>
-  const clocks = Array.from(document.querySelectorAll<HTMLElement>('[data-clock]'));
-  const formatters = new Map<string, Intl.DateTimeFormat>();
+  // Scroll-up floating navigation bar (lightweight native passive listener)
+  const bar = document.querySelector<HTMLElement>('[data-floating-bar]');
+  if (bar && !bar.dataset.barReady) {
+    bar.dataset.barReady = '1';
+    const hero = document.querySelector<HTMLElement>('[data-hero]');
+    let lastY = -1;
+    let visible = false;
+    let raf = 0;
 
-  for (const clock of clocks) {
-    const zone = clock.dataset.timezone;
-    if (!zone || formatters.has(zone)) continue;
-    formatters.set(
-      zone,
-      new Intl.DateTimeFormat('pt-BR', {
-        timeZone: zone,
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false,
-      }),
+    const setVisible = (show: boolean) => {
+      if (show === visible) return;
+      visible = show;
+      bar.classList.toggle('is-visible', show);
+      if (show) bar.removeAttribute('inert');
+      else bar.setAttribute('inert', '');
+    };
+    bar.setAttribute('inert', '');
+
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY;
+      const threshold = hero
+        ? hero.offsetTop + hero.offsetHeight - 80
+        : window.innerHeight * 0.65;
+      if (lastY < 0) lastY = y;
+
+      if (y > threshold) {
+        if (y < lastY - 8) setVisible(true);
+        else if (y > lastY + 8) setVisible(false);
+      } else {
+        setVisible(false);
+      }
+      if (Math.abs(y - lastY) > 8) lastY = y;
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!raf) raf = requestAnimationFrame(update);
+      },
+      { passive: true },
     );
+    bar.addEventListener('focusin', () => setVisible(true));
   }
-
-  function tick() {
-    const now = new Date();
-    for (const clock of clocks) {
-      const formatter = formatters.get(clock.dataset.timezone ?? '');
-      if (formatter) clock.textContent = formatter.format(now);
-    }
-  }
-
-  tick();
-  window.setInterval(tick, 1000);
 </script>

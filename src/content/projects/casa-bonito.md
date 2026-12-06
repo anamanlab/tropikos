@@ -14,7 +14,7 @@ scope:
 summary: "Residência unifamiliar no relevo serrano de Bonito, articulando telhado cerâmico colonial duas águas, chaminé monolítica em pedra, embasamento contínuo em alvenaria rústica e ampla varanda perimetral ritmada por pilares brancos, integrada a interiores com mobiliário contemporâneo e arte gráfica."
 area: "320 m²"
 photography: "Renders 3D / Colaboração Thiago Abreu"
-order: 11
+order: 10
 featured: false
 cover: "../../assets/projects/casa-bonito/01-cover.webp"
 coverAlt: "Perspectiva paisagística da Casa em Bonito implantada no campo com telhado cerâmico vermelho, chaminé em pedra rústica e varanda perimetral sob céu aberto"

@@ -14,7 +14,7 @@ scope:
 summary: "Residência de alto padrão em Ouricuri, no Sertão do Araripe, integrando living com piso monolítico em granilite claro, escada flutuante iluminada em LED degrau a degrau, divisória vazada em marcenaria natural, cozinha gourmet com ilha em mármore e suíte master com forro ripado de madeira no teto."
 area: "380 m²"
 photography: "Renders 4K UHD / Acervo Trópikos"
-order: 12
+order: 6
 featured: false
 cover: "../../assets/projects/casa-ouricuri/01-cover.webp"
 coverAlt: "Living integrado com escada flutuante em granilite claro iluminada por fitas de LED, divisória vazada em madeira natural e mesa de centro orgânica em mármore"

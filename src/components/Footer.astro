@@ -6,7 +6,7 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="inverse">
-  <div class="shell pt-[clamp(4rem,8vw,9rem)] pb-[var(--gutter)]">
+  <div class="shell pt-[clamp(4rem,8vw,9rem)] pb-[calc(var(--gutter)+4rem+env(safe-area-inset-bottom,0px))] sm:pb-[var(--gutter)]">
     <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
       <div class="md:col-span-5">
         <a
@@ -130,6 +130,14 @@ const year = new Date().getFullYear();
       >
         Preferências de cookie
       </button>
+      <a
+        href="https://optvoo.com/br"
+        target="_blank"
+        rel="noopener"
+        class="caption text-concrete transition-colors hover:text-paper tap"
+      >
+        Site por Optvoo Brasil <span aria-hidden="true">↗</span>
+      </a>
       <a href="#main" class="caption text-concrete transition-colors hover:text-paper tap">
         Voltar ao topo ↑
       </a>

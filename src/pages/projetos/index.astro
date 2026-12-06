@@ -45,7 +45,7 @@ const counts = {
         <button
           type="button"
           data-filter="all"
-          class="filter-btn caption link-rule tap"
+          class="filter-btn pressable caption link-rule tap"
           aria-pressed="true"
         >
           Todos <span class="text-concrete">({String(counts.all).padStart(2, '0')})</span>
@@ -53,7 +53,7 @@ const counts = {
         <button
           type="button"
           data-filter="construido"
-          class="filter-btn caption link-rule tap"
+          class="filter-btn pressable caption link-rule tap"
           aria-pressed="false"
         >
           Construídos <span class="text-concrete">({String(counts.construido).padStart(2, '0')})</span>
@@ -61,7 +61,7 @@ const counts = {
         <button
           type="button"
           data-filter="projeto"
-          class="filter-btn caption link-rule tap"
+          class="filter-btn pressable caption link-rule tap"
           aria-pressed="false"
         >
           Projetos & Renders <span class="text-concrete">({String(counts.projeto).padStart(2, '0')})</span>
@@ -69,7 +69,7 @@ const counts = {
         <button
           type="button"
           data-filter="comercial"
-          class="filter-btn caption link-rule tap"
+          class="filter-btn pressable caption link-rule tap"
           aria-pressed="false"
         >
           Comercial <span class="text-concrete">({String(counts.comercial).padStart(2, '0')})</span>
@@ -81,7 +81,7 @@ const counts = {
         <button
           type="button"
           data-view="list"
-          class="view-btn caption link-rule tap"
+          class="view-btn pressable caption link-rule tap"
           aria-pressed="true"
           aria-label="Visualização em Lista"
         >
@@ -91,7 +91,7 @@ const counts = {
         <button
           type="button"
           data-view="grid"
-          class="view-btn caption link-rule tap"
+          class="view-btn pressable caption link-rule tap"
           aria-pressed="false"
           aria-label="Visualização em Grade"
         >
@@ -105,15 +105,42 @@ const counts = {
     </p>
 
     {/* List View */}
-    <div id="projects-list-view" class="block">
+    <div id="projects-list-view" class="catalog-view block">
       {projects.map((entry, i) => <ProjectRow entry={entry} index={i + 1} />)}
     </div>
 
     {/* Grid View */}
-    <div id="projects-grid-view" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10 pt-4">
+    <div id="projects-grid-view" class="catalog-view hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10 pt-4">
       {projects.map((entry, i) => <ProjectCard entry={entry} index={i + 1} />)}
     </div>
   </section>
+
+  <style>
+    .catalog-view {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 220ms var(--ease-out),
+        transform 260ms var(--ease-out);
+    }
+    @starting-style {
+      .catalog-view {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .catalog-view {
+        transform: none !important;
+        transition: opacity 160ms ease;
+      }
+      @starting-style {
+        .catalog-view {
+          transform: none;
+        }
+      }
+    }
+  </style>
 
   <script>
     function setupCatalogControls() {

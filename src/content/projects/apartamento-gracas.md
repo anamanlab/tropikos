@@ -13,7 +13,7 @@ scope:
   - "Modelagem 3D e Renders 4K"
 summary: "Projeto de interiores de alto padrão no bairro das Graças, combinando laje nervurada em concreto aparente com iluminação perimetral em LED, paredes com textura de granitina, cristaleira e adega piso-teto em vidro bronze, banheiro em mármore Nero Marquina e suíte com setup integrado de trabalho."
 area: "160 m²"
-order: 7
+order: 5
 featured: false
 cover: "../../assets/projects/apartamento-gracas/01-cover.webp"
 coverAlt: "Living e sala de jantar contemporâneos sob laje nervurada em concreto aparente com iluminação perimetral em LED, paredes em granitina, painel preto espelhado com TV e mesa com cadeiras cromadas"

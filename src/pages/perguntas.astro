@@ -87,16 +87,32 @@ const faqJsonLd = {
   <section class="shell py-[clamp(4rem,8vw,8rem)]">
     <div class="max-w-[72ch]">
       {
-        faqs.map((f) => (
-          <details class="border-b border-hairline py-6 group">
-            <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4">
+        faqs.map((f, idx) => (
+          <div class="faq-item border-b border-hairline" data-faq-item data-open="false">
+            <button
+              type="button"
+              id={`faq-trigger-${idx}`}
+              aria-expanded="false"
+              aria-controls={`faq-panel-${idx}`}
+              data-faq-trigger
+              class="pressable flex w-full cursor-pointer items-baseline justify-between gap-4 py-6 text-left"
+            >
               <span class="text-[clamp(1.15rem,1.8vw,1.5rem)] leading-[1.15] tracking-[-0.02em]">
                 {f.q}
               </span>
-              <span class="caption text-concrete transition-transform group-open:rotate-45">+</span>
-            </summary>
-            <p class="body-copy mt-4 text-concrete">{f.a}</p>
-          </details>
+              <span class="faq-icon caption shrink-0 text-concrete" aria-hidden="true">+</span>
+            </button>
+            <div
+              id={`faq-panel-${idx}`}
+              role="region"
+              aria-labelledby={`faq-trigger-${idx}`}
+              class="faq-panel"
+            >
+              <div class="faq-panel-inner">
+                <p class="body-copy pb-6 text-concrete">{f.a}</p>
+              </div>
+            </div>
+          </div>
         ))
       }
     </div>
@@ -125,4 +141,50 @@ const faqJsonLd = {
       </a>
     </div>
   </section>
+
+  <style>
+    .faq-icon {
+      display: inline-block;
+      transition: transform 220ms var(--ease-out);
+    }
+    .faq-item[data-open='true'] .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 240ms var(--ease-out),
+        opacity 200ms var(--ease-out);
+    }
+    .faq-item[data-open='true'] .faq-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .faq-panel-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .faq-icon {
+        transition: none;
+      }
+      .faq-panel {
+        transition: opacity 160ms ease;
+      }
+    }
+  </style>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-faq-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest<HTMLElement>('[data-faq-item]');
+        if (!item) return;
+        const next = item.dataset.open !== 'true';
+        item.dataset.open = String(next);
+        btn.setAttribute('aria-expanded', String(next));
+      });
+    });
+  </script>
 </BaseLayout>

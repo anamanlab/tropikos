@@ -1,7 +1,6 @@
 ---
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { SITE } from '@/site.config';
 
 // Version the hero film URLs by content so replacing a video busts the CDN
 // cache automatically instead of serving the previous file for up to a day.
@@ -11,46 +10,57 @@ const heroWideSrc = `/media/hero-tropikos-wide.mp4?v=${mediaVersion('./public/me
 const heroTallSrc = `/media/hero-tropikos-tall.mp4?v=${mediaVersion('./public/media/hero-tropikos-tall.mp4')}`;
 ---
 
-<div
-  class="hero-film relative isolate mt-auto flex min-h-[clamp(26rem,66svh,52rem)] flex-col justify-between overflow-hidden bg-onyx py-[var(--header-y)] text-paper"
+<section
+  data-hero
+  aria-label="Apresentação"
+  class="hero-film relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-onyx pt-[clamp(5.5rem,12svh,9.5rem)] pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:pb-[clamp(4.25rem,5.2vw,4.75rem)] text-paper"
 >
-  <picture class="absolute inset-0 -z-10 block h-full w-full">
-    <source media="(max-width: 767px)" srcset="/media/hero-tropikos-tall-poster.webp" type="image/webp" />
-    <img
-      src="/media/hero-tropikos-wide-poster.webp"
-      alt=""
+  {/* Full-bleed responsive poster + looping architectural film (auto-pauses off-screen) */}
+  <div data-hero-media class="pointer-events-none absolute inset-0 -z-20">
+    <picture class="block h-full w-full">
+      <source
+        media="(max-width: 767px)"
+        srcset="/media/hero-tropikos-tall-poster.webp"
+        type="image/webp"
+      />
+      <img
+        src="/media/hero-tropikos-wide-poster.webp"
+        alt=""
+        width="1280"
+        height="720"
+        fetchpriority="high"
+        decoding="async"
+        class="h-full w-full object-cover"
+      />
+    </picture>
+    <video
+      data-hero-video
+      data-wide-src={heroWideSrc}
+      data-tall-src={heroTallSrc}
+      poster="/media/hero-tropikos-wide-poster.webp"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      class="absolute inset-0 h-full w-full object-cover"
       width="1280"
       height="720"
-      fetchpriority="high"
-      decoding="async"
-      class="h-full w-full object-cover"
-    />
-  </picture>
-  <video
-    data-hero-video
-    data-wide-src={heroWideSrc}
-    data-tall-src={heroTallSrc}
-    poster="/media/hero-tropikos-wide-poster.webp"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="auto"
-    class="absolute inset-0 -z-10 h-full w-full object-cover"
-    width="1280"
-    height="720"
-    aria-label="Registro de interiores: sala de estar do Apartamento Edf Diva com cobogó terracota, iluminação quente, sofá curvo e marcenaria autoral"
-  ></video>
+      aria-label="Registro de interiores: sala de estar do Apartamento Edf Diva com cobogó terracota, iluminação quente, sofá curvo e marcenaria autoral"
+    ></video>
+  </div>
+
+  <div class="hero-film-scrim absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div data-axis aria-hidden="true" class="axis axis-light"></div>
+
   <script is:inline>
     (function () {
       var video = document.querySelector('[data-hero-video]');
+      var hero = document.querySelector('[data-hero]');
       if (!video) return;
 
       var mobile = window.matchMedia('(max-width: 767px)').matches;
       if (mobile) video.poster = '/media/hero-tropikos-tall-poster.webp';
-
-      // Respect reduced-motion for animations, but still allow the film to
-      // play on explicit user request via the fallback control below.
 
       video.muted = true;
       video.defaultMuted = true;
@@ -59,7 +69,6 @@ const heroTallSrc = `/media/hero-tropikos-tall.mp4?v=${mediaVersion('./public/me
       var tallSrc =
         video.getAttribute('data-tall-src') || '/media/hero-tropikos-tall.mp4';
       video.src = mobile ? tallSrc : wideSrc;
-      // Force the media element to pick up the new src before playback.
       try { video.load(); } catch (e) {}
 
       var playBtn = document.querySelector('[data-hero-play]');
@@ -70,8 +79,9 @@ const heroTallSrc = `/media/hero-tropikos-tall.mp4?v=${mediaVersion('./public/me
         if (playBtn) playBtn.classList.add('hidden');
       };
 
+      var inView = true;
       var attempt = function () {
-        if (!video.paused) { hidePlay(); return; }
+        if (!inView || !video.paused) { hidePlay(); return; }
         var played = video.play();
         if (played && typeof played.catch === 'function') {
           played.catch(function () { showPlay(); });
@@ -80,73 +90,83 @@ const heroTallSrc = `/media/hero-tropikos-tall.mp4?v=${mediaVersion('./public/me
 
       if (playBtn) {
         playBtn.addEventListener('click', function () {
+          inView = true;
           attempt();
           hidePlay();
         });
       }
 
-      // Autoplay is allowed for muted media, but some browsers still wait
-      // for data. Nudge once now and again when the first frame is ready.
       video.addEventListener('loadeddata', attempt);
       attempt();
 
-      // Invisible fallback: if autoplay is blocked, the first interaction
-      // starts the film. No button and no visible playback label.
-      var unlock = function () {
-        attempt();
-      };
-      ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function (type) {
+      // Pause video decoding whenever the hero leaves the viewport to keep scroll 60fps
+      if (hero && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          inView = entries[0].isIntersecting;
+          if (inView) attempt();
+          else if (!video.paused) video.pause();
+        }, { threshold: 0.02 });
+        io.observe(hero);
+      }
+
+      var unlock = function () { attempt(); };
+      ['pointerdown', 'touchstart', 'keydown'].forEach(function (type) {
         window.addEventListener(type, unlock, { passive: true });
       });
       video.addEventListener('playing', function () {
-        ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function (type) {
+        ['pointerdown', 'touchstart', 'keydown'].forEach(function (type) {
           window.removeEventListener(type, unlock);
         });
       });
     })();
   </script>
+
   <button
     type="button"
     data-hero-play
-    class="absolute bottom-4 right-4 z-20 hidden h-9 w-9 items-center justify-center rounded-full bg-paper/85 text-ink backdrop-blur transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+    class="pressable absolute bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-5 z-20 hidden h-10 w-10 items-center justify-center rounded-full bg-paper/90 text-ink backdrop-blur transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
     aria-label="Reproduzir vídeo do hero"
   >
     <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true">
       <path d="M8 5v14l11-7z" />
     </svg>
   </button>
-  <div class="hero-film-scrim absolute inset-0 -z-10" aria-hidden="true"></div>
 
-  <div class="shell flex items-start justify-between gap-4">
-    <p class="caption text-paper/90">Registro de interiores · Apartamento Edf Diva</p>
-  </div>
-
-  <div>
-    <div class="crop">
-      <h1 class="wordmark text-paper">
-        TRÓPIKOS<span class="sr-only">
-          Arquitetos — arquitetura e interiores no Recife, Pernambuco</span
+  {/* Calm Editorial Headline + Concise Statement */}
+  <div data-hero-fade class="shell relative z-10 grid grid-cols-12 items-end gap-y-6 md:gap-x-6">
+    <div class="col-span-12 md:col-span-6">
+      <h1
+        class="serif text-[clamp(3.2rem,6.5vw,6.2rem)] leading-[0.94] tracking-[-0.025em] text-paper"
+      >
+        Arquitetura<br />de lugar e matéria.<span class="sr-only">
+          — Trópikos Arquitetos, arquitetura e interiores no Recife, Pernambuco</span
         >
       </h1>
     </div>
-    <div class="shell rule-top-soft mt-5 flex flex-wrap items-baseline justify-between gap-3 pt-4">
-      <p class="caption text-paper/80">
-        Arquitetura e interiores no Recife · Obra sob controle
+
+    <div class="col-span-12 md:col-span-4 md:col-start-8">
+      <p class="max-w-[32ch] text-[clamp(0.98rem,1.25vw,1.15rem)] leading-[1.5] text-paper/85">
+        Projetamos e executamos arquitetura e interiores no Recife — do primeiro estudo à entrega
+        das chaves.
       </p>
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <a href="/projetos/apartamento-edf-diva" class="caption link-rule text-paper/80 tap">
-          Ver o projeto ↗
-        </a>
-        <a
-          href={SITE.whatsappHref}
-          target="_blank"
-          rel="noopener"
-          class="caption link-rule text-paper/80 tap"
-        >
-          Falar no WhatsApp ↗
-        </a>
-        <p class="caption hidden text-paper/80 sm:block">Recife — PE · 08°03′S 34°52′W</p>
-      </div>
+      <a href="#projetos-selecionados" class="caption link-rule pressable mt-5 text-paper tap">
+        Projetos selecionados ↓
+      </a>
     </div>
   </div>
-</div>
+
+  {/* Quiet Coordinate Footnote + Monumental Wordmark */}
+  <div class="relative z-10 mt-auto pt-8 sm:pt-12">
+    <div
+      data-hero-fade
+      class="shell mb-3 flex items-baseline justify-between gap-4 border-t border-paper/16 pt-3.5"
+    >
+      <p class="caption tabular-nums text-paper/78">Recife, PE · 08°03′S 34°52′W</p>
+      <p class="caption text-paper/65">Role ↓</p>
+    </div>
+
+    <div class="crop" aria-hidden="true">
+      <div data-hero-wm class="wordmark text-paper/95">TRÓPIKOS</div>
+    </div>
+  </div>
+</section>
