@@ -135,3 +135,25 @@ test('fingerprinted assets are served with a long immutable cache lifetime', asy
   const headers = await readFile(path.join(root, 'public/_headers'), 'utf8');
   assert.match(headers, /^\/_astro\/\*\s*\n\s+Cache-Control:\s*public, max-age=31536000, immutable/m);
 });
+
+test('local business schema and contato page link directly to the verified Google Business Profile', async (t) => {
+  if (skip) return t.skip(skip);
+
+  const gbpUrl = 'https://share.google/iJg16osr4a37Q8gQR';
+  const homeHtml = await readFile(path.join(dist, 'index.html'), 'utf8');
+  const schemas = [...homeHtml.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map(
+    (m) => JSON.parse(m[1]),
+  );
+  const service = schemas.find((node) => node['@type'] === 'ArchitecturalService');
+  const org = schemas.find((node) => node['@type'] === 'Organization');
+
+  assert.ok(service, 'ArchitecturalService schema missing on homepage');
+  assert.equal(service.hasMap, gbpUrl);
+  assert.ok(service.sameAs.includes(gbpUrl), 'ArchitecturalService sameAs missing GBP URL');
+  assert.ok(org?.sameAs?.includes(gbpUrl), 'Organization sameAs missing GBP URL');
+  assert.equal(service.geo.latitude, -8.0309403);
+  assert.equal(service.geo.longitude, -34.912053);
+
+  const contatoHtml = await readFile(path.join(dist, 'contato', 'index.html'), 'utf8');
+  assert.ok(contatoHtml.includes(`href="${gbpUrl}"`), '/contato/ map link should point to GBP');
+});

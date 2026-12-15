@@ -26,6 +26,7 @@ export const SITE = {
   instagram: 'https://www.instagram.com/tropikosarq/',
   instagramHandle: '@tropikosarq',
   linktree: 'https://linktr.ee/tropikosarq',
+  googleBusinessProfile: 'https://share.google/iJg16osr4a37Q8gQR',
   founded: 2021,
   locale: 'pt-BR',
   timezone: 'America/Recife',
