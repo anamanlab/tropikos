@@ -5,9 +5,11 @@ import { Image } from 'astro:assets';
 interface Props {
   entry: CollectionEntry<'projects'>;
   index?: number;
+  headingLevel?: 'h2' | 'h3';
 }
 
-const { entry } = Astro.props;
+const { entry, headingLevel = 'h3' } = Astro.props;
+const HeadingTag = headingLevel;
 const { title, typology, location, year, category, status, cover, coverAlt } = entry.data;
 
 // The badge states build stage, not type: a "Comercial" or "Reforma" project can
@@ -20,7 +22,7 @@ const statusLabel = statusLabels[status] ?? status;
 ---
 
 <a
-  href={`/projetos/${entry.id}`}
+  href={`/projetos/${entry.id}/`}
   data-category={category}
   class="project-item project-card group block overflow-hidden"
 >
@@ -50,9 +52,9 @@ const statusLabel = statusLabels[status] ?? status;
 
   <div class="mt-4 flex items-baseline justify-between gap-4">
     <div>
-      <h3 class="text-[clamp(1.2rem,1.8vw,1.5rem)] leading-[1.1] tracking-[-0.03em] transition-opacity group-hover:opacity-60">
+      <HeadingTag class="text-[clamp(1.2rem,1.8vw,1.5rem)] leading-[1.1] tracking-[-0.03em] transition-opacity group-hover:opacity-60">
         {title}
-      </h3>
+      </HeadingTag>
       <p class="caption text-concrete mt-1">{typology} — {location}</p>
     </div>
     <span class="index text-concrete tabular-nums">{year}</span>

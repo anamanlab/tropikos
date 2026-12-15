@@ -7,9 +7,12 @@ interface Props {
 }
 
 const { heroDark = false } = Astro.props;
-const path = Astro.url.pathname;
-const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
-const desktopLinks = NAV_LINKS.filter((l) => ['/projetos', '/estudio', '/contato'].includes(l.href));
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const isCurrent = (href: string) => {
+  const normalized = href.endsWith('/') ? href : `${href}/`;
+  return path === normalized || path.startsWith(normalized);
+};
+const desktopLinks = NAV_LINKS.filter((l) => ['/projetos/', '/estudio/', '/contato/'].includes(l.href));
 ---
 
 <header

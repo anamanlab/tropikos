@@ -24,6 +24,7 @@ const {
   typology,
   scope,
   summary,
+  seoDescription,
   cover,
   coverAlt,
   gallery,
@@ -43,7 +44,7 @@ const next = all[(position + 1) % all.length];
 const indexLabel = String(position + 1).padStart(2, '0');
 ---
 
-<BaseLayout title={title} description={summary} image={cover?.src}>
+<BaseLayout title={title} description={seoDescription ?? summary} image={cover?.src}>
   <BreadcrumbSchema
     items={[
       { name: 'Início', url: '/' },
@@ -54,7 +55,7 @@ const indexLabel = String(position + 1).padStart(2, '0');
   <article>
     <header class="shell pt-[calc(var(--header-y)+4rem)]">
       <div class="flex items-center justify-between gap-4">
-        <a href="/projetos" class="caption link-rule tap text-concrete">Projetos</a>
+        <a href="/projetos/" class="caption link-rule tap text-concrete">Projetos</a>
         <p class="caption text-concrete">({indexLabel})</p>
       </div>
 
@@ -200,7 +201,7 @@ const indexLabel = String(position + 1).padStart(2, '0');
       }
       <div class="scrim absolute inset-0 -z-10" aria-hidden="true"></div>
       <a
-        href={`/projetos/${next.id}`}
+        href={`/projetos/${next.id}/`}
         class="shell relative flex min-h-[60svh] flex-col justify-between py-[var(--header-y)]"
       >
         <div class="flex items-start justify-between gap-4">

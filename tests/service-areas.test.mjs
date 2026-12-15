@@ -68,13 +68,13 @@ test('every service area builds a page reachable from the hub', async (t) => {
   const hub = await readFile(path.join(dist, 'atuacao', 'index.html'), 'utf8');
   for (const area of SERVICE_AREAS) {
     assert.ok(await exists(path.join(dist, 'atuacao', area.slug, 'index.html')), area.slug);
-    assert.match(hub, new RegExp(`href="/atuacao/${area.slug}"`), `${area.city} missing from hub`);
+    assert.match(hub, new RegExp(`href="/atuacao/${area.slug}/"`), `${area.city} missing from hub`);
     for (const sibling of SERVICE_AREAS) {
       if (sibling.slug === area.slug) continue;
       const html = await pageHtml(area.slug);
       assert.match(
         html,
-        new RegExp(`href="/atuacao/${sibling.slug}"`),
+        new RegExp(`href="/atuacao/${sibling.slug}/"`),
         `${area.city} does not link to ${sibling.city}`,
       );
     }
@@ -161,7 +161,7 @@ test('every configured project renders as a card on its city page', async (t) =>
 
     for (const id of area.projects) {
       assert.ok(
-        html.includes(`href="/projetos/${id}"`),
+        html.includes(`href="/projetos/${id}/"`),
         `${area.city} is missing the card for "${id}"`,
       );
     }

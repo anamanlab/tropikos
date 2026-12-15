@@ -199,7 +199,7 @@ export function notFoundMarkdown(pathname: string): string {
     `- [Índice para agentes (llms.txt)](${SITE_ORIGIN}/llms.txt)`,
     `- [Conteúdo completo para agentes (llms-full.txt)](${SITE_ORIGIN}/llms-full.txt)`,
     `- [Sitemap](${SITE_ORIGIN}/sitemap-index.xml)`,
-    `- [Contato](${SITE_ORIGIN}/contato)`,
+    `- [Contato](${SITE_ORIGIN}/contato/)`,
     "",
     "Se você seguiu um link antigo, o sitemap lista todas as páginas atuais.",
   ].join("\n");
@@ -363,6 +363,16 @@ export default {
       return new Response(null, {
         status: 301,
         headers: { Location: target.toString(), "Cache-Control": "public, max-age=604800" },
+      });
+    }
+
+    if (url.pathname === "/sitemap.xml") {
+      return new Response(null, {
+        status: 301,
+        headers: {
+          Location: new URL("/sitemap-index.xml", url).toString(),
+          "Cache-Control": "public, max-age=604800",
+        },
       });
     }
 

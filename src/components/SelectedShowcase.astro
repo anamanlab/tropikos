@@ -95,7 +95,7 @@ const slots = [
         Projetos<br />selecionados.
       </h2>
       <div class="col-span-12 flex md:col-span-4 md:col-start-9 md:justify-end">
-        <a href="/projetos" class="caption link-rule pressable text-ink tap">
+        <a href="/projetos/" class="caption link-rule pressable text-ink tap">
           Todos os projetos →
         </a>
       </div>
@@ -114,7 +114,7 @@ const slots = [
 
           return (
             <a
-              href={`/projetos/${entry.id}`}
+              href={`/projetos/${entry.id}/`}
               data-float={slot.float}
               class:list={['showcase-card group block', slot.gridClass]}
             >

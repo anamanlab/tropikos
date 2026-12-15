@@ -12,6 +12,7 @@ scope:
   - "Ambientação e Mobiliário"
   - "Consultoria de Iluminação"
 summary: "Intervenção de interiores e ambientação em bangalô de veraneio na Praia dos Carneiros, com terraço gourmet sob pergolado rústico, piscina privativa com iluminação cênica crepuscular, rede artesanal colorida e lounge com peças em cerâmica regional e fibras naturais."
+seoDescription: "Interiores e ambientação de bangalô na Praia dos Carneiros, PE, com terraço gourmet sob pergolado, piscina privativa, cerâmica regional e fibras naturais."
 area: "195 m²"
 photography: "Walter Dias"
 order: 12

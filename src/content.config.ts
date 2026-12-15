@@ -17,6 +17,7 @@ const projects = defineCollection({
       status: z.enum(['construido', 'projeto']),
       scope: z.array(z.string()).default([]),
       summary: z.string().max(400),
+      seoDescription: z.string().min(70).max(160).optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       gallery: z.array(image()).default([]),

@@ -2,8 +2,11 @@
 import Logo from '@/components/Logo.astro';
 import { NAV_LINKS, SITE, telHref } from '@/site.config';
 
-const path = Astro.url.pathname;
-const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const isCurrent = (href: string) => {
+  const normalized = href.endsWith('/') ? href : `${href}/`;
+  return path === normalized || path.startsWith(normalized);
+};
 ---
 
 <div

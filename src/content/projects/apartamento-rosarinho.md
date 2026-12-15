@@ -12,6 +12,7 @@ scope:
   - "Projeto Luminotécnico"
   - "Curadoria de Mobiliário e Arte"
 summary: "Projeto de interiores no bairro do Rosarinho, integrando living panorâmico para o skyline do Recife, sala de jantar com marcenaria sob medida e nichos de arte popular, cozinha linear em laca azul e área íntima com iluminação indireta acolhedora."
+seoDescription: "Projeto de interiores no Rosarinho, Recife, com living panorâmico, marcenaria sob medida, cozinha linear em laca azul e iluminação indireta."
 area: "135 m²"
 photography: "Fotografia Oficial Trópikos"
 order: 7
