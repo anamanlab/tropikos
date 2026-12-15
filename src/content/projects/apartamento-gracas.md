@@ -12,6 +12,7 @@ scope:
   - "Marcenaria e Serralheria Sob Medida"
   - "Modelagem 3D e Renders 4K"
 summary: "Projeto de interiores de alto padrão no bairro das Graças, combinando laje nervurada em concreto aparente com iluminação perimetral em LED, paredes com textura de granitina, cristaleira e adega piso-teto em vidro bronze, banheiro em mármore Nero Marquina e suíte com setup integrado de trabalho."
+seoDescription: "Projeto de interiores nas Graças, Recife, com laje nervurada em concreto aparente, textura de granitina, adega em vidro bronze e mármore Nero Marquina."
 area: "160 m²"
 order: 5
 featured: false

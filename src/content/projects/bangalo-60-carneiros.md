@@ -12,6 +12,7 @@ scope:
   - "Área Gourmet e Lazer"
   - "Acompanhamento de Obra"
 summary: "Reforma integral de bangalô costeiro na Praia dos Carneiros, integrando deck sob pergolado de madeira com piscina privativa em pastilha azul, área gourmet com azulejos geométricos, suíte com forro inclinado em madeira e recantos de descanso acolhidos pela paisagem dos coqueirais."
+seoDescription: "Reforma de bangalô na Praia dos Carneiros, PE, com deck sob pergolado de madeira, piscina em pastilha azul, área gourmet e suíte com forro inclinado."
 area: "210 m²"
 photography: "Walter Dias"
 order: 11

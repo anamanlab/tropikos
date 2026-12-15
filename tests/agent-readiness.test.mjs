@@ -102,15 +102,15 @@ test('llms.txt does not direct agents to the retired English slugs', async () =>
 test('retired English slugs redirect to their Portuguese twins', async () => {
   const redirects = await readFile(path.join(root, 'public/_redirects'), 'utf8');
   const pairs = [
-    ['/about', '/estudio'],
-    ['/contact', '/contato'],
-    ['/privacy', '/privacidade'],
+    ['/about', '/estudio/'],
+    ['/contact', '/contato/'],
+    ['/privacy', '/privacidade/'],
   ];
 
   for (const [from, to] of pairs) {
     for (const suffix of ['', '/']) {
-      const rule = new RegExp(`^${from}${suffix}\\s+${to}${suffix}\\s+301$`, 'm');
-      assert.match(redirects, rule, `missing 301 ${from}${suffix} -> ${to}${suffix}`);
+      const rule = new RegExp(`^${from}${suffix}\\s+${to}\\s+301$`, 'm');
+      assert.match(redirects, rule, `missing 301 ${from}${suffix} -> ${to}`);
     }
   }
 });

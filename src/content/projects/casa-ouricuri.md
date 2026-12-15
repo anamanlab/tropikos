@@ -12,6 +12,7 @@ scope:
   - "Projeto Luminotécnico Cênico"
   - "Modelagem 3D e Renders 4K UHD"
 summary: "Residência de alto padrão em Ouricuri, no Sertão do Araripe, integrando living com piso monolítico em granilite claro, escada flutuante iluminada em LED degrau a degrau, divisória vazada em marcenaria natural, cozinha gourmet com ilha em mármore e suíte master com forro ripado de madeira no teto."
+seoDescription: "Casa em Ouricuri, PE, com piso em granilite claro, escada flutuante em LED, marcenaria vazada, cozinha gourmet em mármore e suíte com forro ripado."
 area: "380 m²"
 photography: "Renders 4K UHD / Acervo Trópikos"
 order: 6

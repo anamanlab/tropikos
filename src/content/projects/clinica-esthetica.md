@@ -12,6 +12,7 @@ scope:
   - "Design de Iluminação e Mobiliário"
   - "Gerenciamento e Execução de Obra"
 summary: "Projeto de arquitetura comercial e interiores para clínica médica e estética no Recife, estruturando recepção com videowall e poltronas matelassê, hall de elevadores acolhedor, escadaria em mármore com lustre Sputnik e consultórios e salas de procedimentos equipados dentro das normas sanitárias."
+seoDescription: "Arquitetura comercial e interiores para clínica médica e estética no Recife, com recepção, escadaria em mármore e consultórios conforme normas sanitárias."
 area: "185 m²"
 order: 8
 featured: false

@@ -42,11 +42,11 @@ export const whatsappHrefFor = (message: string) =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export const NAV_LINKS = [
-  { label: 'Projetos', href: '/projetos', index: '01' },
-  { label: 'Estúdio', href: '/estudio', index: '02' },
-  { label: 'Serviços', href: '/servicos', index: '03' },
-  { label: 'Atuação', href: '/atuacao', index: '04' },
-  { label: 'Contato', href: '/contato', index: '05' },
+  { label: 'Projetos', href: '/projetos/', index: '01' },
+  { label: 'Estúdio', href: '/estudio/', index: '02' },
+  { label: 'Serviços', href: '/servicos/', index: '03' },
+  { label: 'Atuação', href: '/atuacao/', index: '04' },
+  { label: 'Contato', href: '/contato/', index: '05' },
 ] as const;
 
 export const SERVICES = [

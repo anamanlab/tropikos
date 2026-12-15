@@ -1,0 +1,116 @@
+import assert from 'node:assert/strict';
+import { readdir, readFile, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+import worker from '../src/worker.ts';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dist = path.join(root, 'dist');
+
+async function exists(file) {
+  try {
+    await stat(file);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function collectHtmlFiles(dir, results = []) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      await collectHtmlFiles(full, results);
+    } else if (entry.name.endsWith('.html')) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+test('worker redirects /sitemap.xml to /sitemap-index.xml with 301', async () => {
+  const response = await worker.fetch(new Request('https://tropikos.com.br/sitemap.xml'), {
+    ASSETS: {
+      async fetch() {
+        throw new Error('ASSETS should not be called for /sitemap.xml redirect');
+      },
+    },
+  });
+
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get('Location'), 'https://tropikos.com.br/sitemap-index.xml');
+});
+
+test('public/_redirects maps /sitemap.xml to /sitemap-index.xml with 301', async () => {
+  const redirects = await readFile(path.join(root, 'public/_redirects'), 'utf8');
+  assert.match(redirects, /^\/sitemap\.xml\s+\/sitemap-index\.xml\s+301$/m);
+});
+
+const built = await exists(path.join(dist, 'index.html'));
+if (!built && process.env.CI) {
+  throw new Error('dist/index.html is missing; run `pnpm build` before SEO hygiene tests.');
+}
+const skip = built ? false : 'Run `pnpm build` before SEO hygiene tests.';
+
+test('every built page keeps meta description between 70 and 160 chars', async (t) => {
+  if (skip) return t.skip(skip);
+
+  const files = await collectHtmlFiles(dist);
+  assert.ok(files.length >= 25, `expected at least 25 built HTML pages, got ${files.length}`);
+
+  for (const file of files) {
+    const rel = path.relative(dist, file);
+    const html = await readFile(file, 'utf8');
+    const match = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+    assert.ok(match, `${rel} is missing meta description`);
+    const desc = match[1];
+    assert.ok(
+      desc.length >= 70 && desc.length <= 160,
+      `${rel} meta description length ${desc.length} is outside 70..160: "${desc}"`,
+    );
+  }
+});
+
+test('every built page descends heading levels without skips', async (t) => {
+  if (skip) return t.skip(skip);
+
+  const files = await collectHtmlFiles(dist);
+  for (const file of files) {
+    const rel = path.relative(dist, file);
+    const html = await readFile(file, 'utf8');
+    const levels = [...html.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1]));
+    assert.ok(levels.length > 0 && levels[0] === 1, `${rel} should start with <h1> (got ${levels.join(',')})`);
+    for (let i = 1; i < levels.length; i += 1) {
+      assert.ok(
+        levels[i] <= levels[i - 1] + 1,
+        `${rel} skips heading level from h${levels[i - 1]} to h${levels[i]}`,
+      );
+    }
+  }
+});
+
+test('internal page links in built HTML use canonical trailing slashes', async (t) => {
+  if (skip) return t.skip(skip);
+
+  const files = await collectHtmlFiles(dist);
+  const violations = [];
+
+  for (const file of files) {
+    const rel = path.relative(dist, file);
+    const html = await readFile(file, 'utf8');
+    for (const match of html.matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)"/gi)) {
+      const href = match[1];
+      if (href === '/') continue;
+      // Ignore file links like /llms.txt or /sitemap-index.xml
+      const last = href.split('/').pop() ?? '';
+      if (last.includes('.')) continue;
+      if (!href.endsWith('/')) {
+        violations.push(`${rel}: href="${href}"`);
+      }
+    }
+  }
+
+  assert.deepEqual(violations, [], `Internal links missing trailing slash:\n${violations.join('\n')}`);
+});

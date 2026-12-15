@@ -12,6 +12,7 @@ scope:
   - "Renders e Modelagem 3D"
   - "Design de Interiores e Áreas Externas"
 summary: "Projeto de casas geminadas com fachada marcada por pórtico contínuo terracota e coroamento sinuoso em cobogó de tijolo aparente, integrando interiores com piso em ladrilho hidráulico geométrico, marcenaria em palhinha, living com painel em madeira e varanda gourmet voltada para o gramado."
+seoDescription: "Casas geminadas em Gravatá, PE, com pórtico terracota, cobogó de tijolo aparente, ladrilho hidráulico, marcenaria em palhinha e varanda gourmet."
 area: "520 m² (total)"
 order: 2
 featured: true

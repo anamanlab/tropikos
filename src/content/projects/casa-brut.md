@@ -12,6 +12,7 @@ scope:
   - "Renders e Modelagem 3D"
   - "Detalhamento de Fachada e Interiores"
 summary: "Estudo conceitual autoral de residência contemporânea em concreto aparente ripado e laje nervurada, articulando pórticos monumentais, painéis em muxarabi, entrada com porta em mármore maciço, interiores com piso geométrico e ampla área de lazer posterior com piscina e solário."
+seoDescription: "Estudo autoral de residência no Recife em concreto aparente ripado e laje nervurada, com pórticos, muxarabi, piso geométrico e área de lazer com piscina."
 area: "420 m²"
 order: 1
 featured: true

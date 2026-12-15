@@ -12,6 +12,7 @@ scope:
   - "Projeto Luminotécnico"
   - "Curadoria de Arte Popular Brasileira"
 summary: "Projeto de interiores no Edifício Diva unindo parede divisória em cobogó cerâmico terracota, estante linear com iluminação em LED e arte popular brasileira, mesa de jantar escultural em pedra perfurada, suíte com painel em treliça tridimensional e banheiro esculpido em mármore rosso travertino."
+seoDescription: "Projeto de interiores no Edifício Diva, no Recife, com cobogó terracota, estante iluminada, mesa em pedra perfurada e banheiro em mármore rosso."
 area: "145 m²"
 order: 4
 featured: true

@@ -12,6 +12,7 @@ scope:
   - "Arquitetura de Interiores e Ambientação"
   - "Modelagem 3D e Renders Fotorrealistas"
 summary: "Residência unifamiliar no relevo serrano de Bonito, articulando telhado cerâmico colonial duas águas, chaminé monolítica em pedra, embasamento contínuo em alvenaria rústica e ampla varanda perimetral ritmada por pilares brancos, integrada a interiores com mobiliário contemporâneo e arte gráfica."
+seoDescription: "Casa unifamiliar em Bonito, PE, com telhado colonial duas águas, chaminé em pedra, alvenaria rústica e ampla varanda integrada a interiores contemporâneos."
 area: "320 m²"
 photography: "Renders 3D / Colaboração Thiago Abreu"
 order: 10

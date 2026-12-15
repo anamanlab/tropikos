@@ -12,6 +12,7 @@ scope:
   - "Interiores e Mobiliário Autoral"
   - "Modelagem 3D e Renders 4K"
 summary: "Residência contemporânea no Sertão do Araripe pernambucano, articulando passarela em balanço sobre espelho d'água, pátio interno com piscina e cobogó branco geométrico, living com mobiliário curvo orgânico, galeria com jardim de inverno escultural e espaço gourmet com ilha em mármore."
+seoDescription: "Residência contemporânea em Ipubi, PE, com passarela sobre espelho d'água, pátio com piscina e cobogó branco, jardim de inverno e espaço gourmet."
 area: "380 m²"
 order: 3
 featured: true

@@ -17,7 +17,10 @@ const counts = {
 };
 ---
 
-<BaseLayout title="Projetos" description="Projetos selecionados do Trópikos Arquitetos — Recife, PE.">
+<BaseLayout
+  title="Projetos"
+  description="Portfólio de projetos autorais de arquitetura, interiores e reformas do Trópikos Arquitetos no Recife, em Pernambuco e no Nordeste."
+>
   <BreadcrumbSchema items={[{ name: 'Início', url: '/' }, { name: 'Projetos', url: '/projetos' }]} />
   <section class="shell pt-[calc(var(--header-y)+5rem)]">
     <div class="grid grid-cols-12 gap-5">
@@ -111,7 +114,7 @@ const counts = {
 
     {/* Grid View */}
     <div id="projects-grid-view" class="catalog-view hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10 pt-4">
-      {projects.map((entry, i) => <ProjectCard entry={entry} index={i + 1} />)}
+      {projects.map((entry, i) => <ProjectCard entry={entry} index={i + 1} headingLevel="h2" />)}
     </div>
   </section>
 

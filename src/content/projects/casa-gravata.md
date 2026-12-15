@@ -12,6 +12,7 @@ scope:
   - "Marcenaria Sob Medida"
   - "Consultoria de Restauro e Materiais"
 summary: "Reforma de residência urbana no centro histórico de Gravatá, unindo a preservação de pisos em ladrilho hidráulico floral e soleiras em mármore à introdução de cozinha contemporânea em verde sálvia, pérgola lateral com cobogós cerâmicos e acolhedores ambientes de convivência."
+seoDescription: "Reforma de casa no centro histórico de Gravatá, PE, preservando ladrilho hidráulico floral e mármore com cozinha verde sálvia e pérgola de cobogós."
 area: "260 m²"
 photography: "Walter Dias"
 order: 9
