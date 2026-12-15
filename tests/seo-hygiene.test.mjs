@@ -153,7 +153,11 @@ test('local business schema and contato page link directly to the verified Googl
   assert.ok(org?.sameAs?.includes(gbpUrl), 'Organization sameAs missing GBP URL');
   assert.equal(service.geo.latitude, -8.0309403);
   assert.equal(service.geo.longitude, -34.912053);
+  assert.equal(service.address.streetAddress, 'Rua Ferreira Lopes, 334 — Sala 201, Casa Amarela');
+  assert.equal(org?.address?.streetAddress, 'Rua Ferreira Lopes, 334 — Sala 201, Casa Amarela');
 
   const contatoHtml = await readFile(path.join(dist, 'contato', 'index.html'), 'utf8');
   assert.ok(contatoHtml.includes(`href="${gbpUrl}"`), '/contato/ map link should point to GBP');
+  assert.ok(contatoHtml.includes('Sala 201'), '/contato/ should display Sala 201 matching GBP');
+  assert.ok(contatoHtml.includes('Casa Amarela'), '/contato/ should display Casa Amarela matching GBP');
 });
