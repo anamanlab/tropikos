@@ -67,7 +67,7 @@ const organizationJsonLd = {
   telephone: SITE.phone,
   address: postalAddress,
   contactPoint,
-  sameAs: [SITE.instagram, SITE.linktree],
+  sameAs: [SITE.instagram, SITE.linktree, SITE.googleBusinessProfile],
   knowsAbout: ['Arquitetura', 'Interiores', 'Execução de obra', 'Consultoria'],
 };
 
@@ -87,9 +87,10 @@ const jsonLd = {
   contactPoint,
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: -8.0476,
-    longitude: -34.877,
+    latitude: -8.0309403,
+    longitude: -34.912053,
   },
+  hasMap: SITE.googleBusinessProfile,
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -99,7 +100,7 @@ const jsonLd = {
     },
   ],
   areaServed: [...AREA_SERVED, 'Pernambuco', 'Nordeste'],
-  sameAs: [SITE.instagram, SITE.linktree],
+  sameAs: [SITE.instagram, SITE.linktree, SITE.googleBusinessProfile],
 };
 ---
 
