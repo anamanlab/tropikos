@@ -33,7 +33,7 @@ const organizationId = `${siteUrl}/#organization`;
 
 const postalAddress = {
   '@type': 'PostalAddress',
-  streetAddress: `${SITE.address.street} — ${SITE.address.building}`,
+  streetAddress: `${SITE.address.street} — ${SITE.address.building}, ${SITE.address.district}`,
   addressLocality: SITE.address.city,
   addressRegion: SITE.address.state,
   postalCode: SITE.address.postalCode,

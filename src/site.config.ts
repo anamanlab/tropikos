@@ -9,8 +9,8 @@ export const SITE = {
   country: 'Brasil',
   address: {
     street: 'Rua Ferreira Lopes, 334',
-    building: 'Salas 201/202/203',
-    district: 'Parnamirim',
+    building: 'Sala 201',
+    district: 'Casa Amarela',
     city: 'Recife',
     state: 'PE',
     postalCode: '52060-235',
@@ -109,7 +109,7 @@ export type ServiceArea = {
 export const SERVICE_MODEL = {
   heading: 'Como atendemos fora do Recife',
   paragraphs: [
-    'O estúdio tem sede no Recife, no Parnamirim, e desenvolve projetos de arquitetura, interiores e reformas em outras cidades de Pernambuco. O grosso do trabalho — escuta, estudos, reuniões, detalhamento e entrega de documentos — acontece à distância, com o mesmo processo usado na capital.',
+    'O estúdio tem sede no Recife, em Casa Amarela, e desenvolve projetos de arquitetura, interiores e reformas em outras cidades de Pernambuco. O grosso do trabalho — escuta, estudos, reuniões, detalhamento e entrega de documentos — acontece à distância, com o mesmo processo usado na capital.',
     'O que exige presença acontece sob agendamento: levantamento e medição do imóvel, vistorias em momentos-chave da obra e a entrega. A quantidade dessas visitas é definida no escopo, junto com o custo de deslocamento, antes da contratação. Nada aparece depois como surpresa.',
     'Cada cidade pede um cuidado diferente. Antes de desenhar, verificamos as normas que valem para o endereço específico, o clima, a forma de construir local e o uso real que o imóvel vai ter. O que não fazemos é transportar um modelo pronto de um lugar para o outro.',
   ],
@@ -151,7 +151,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
     hubNote: 'Do Sítio Histórico à orla de Casa Caiada: ladeira, maresia e prédio antigo.',
     intro: [
       'Olinda não é um lugar só. Quem sobe ao Sítio Histórico encontra casario colonial, rua estreita e vista aberta para o mar. Quem mora em Casa Caiada ou Bairro Novo está em outra cidade: prédio de orla, lote regular, vida de bairro. São dois modos de morar no mesmo município — e dois conjuntos de decisões de projeto.',
-      'O estúdio fica no Recife, no Parnamirim. As visitas a Olinda são agendadas: levantamento, vistorias e entrega acontecem em dias combinados, e o deslocamento entra no escopo desde o orçamento.',
+      'O estúdio fica no Recife, em Casa Amarela. As visitas a Olinda são agendadas: levantamento, vistorias e entrega acontecem em dias combinados, e o deslocamento entra no escopo desde o orçamento.',
       'A distância é curta. O que muda é a pergunta que cada endereço faz. Apartamento em Casa Caiada pede ventilação, proteção solar e material que aguente maresia; casa no Sítio Histórico pede a leitura das normas de preservação antes de qualquer traço.',
     ],
     localLens: [
@@ -180,7 +180,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       {
         question: 'Vocês têm base em Olinda?',
         answer:
-          'Não. A base é o Recife, no Parnamirim, e Olinda é atendida por visitas agendadas. O projeto é desenvolvido no Recife, com reuniões por vídeo e entregas documentadas a cada etapa.',
+          'Não. A base é o Recife, em Casa Amarela, e Olinda é atendida por visitas agendadas. O projeto é desenvolvido no Recife, com reuniões por vídeo e entregas documentadas a cada etapa.',
       },
       {
         question: 'Já entregaram projeto em Olinda?',
@@ -215,7 +215,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
     hubNote: 'Piedade e Candeias de um lado, loteamento e comércio de avenida do outro.',
     intro: [
       'Jaboatão é comprida. De Jardim Petrópolis a Barra de Jangada são realidades que quase não se conversam: condomínio horizontal e casa térrea de um lado, avenida movimentada e prédio de orla do outro. O projeto começa por identificar em qual dessas cidades o imóvel está.',
-      'O estúdio tem sede no Recife, no Parnamirim, e atende Jaboatão dos Guararapes com visitas marcadas. Levantamento, vistorias e entrega acontecem em dias combinados; o deslocamento é curto e entra no escopo desde o orçamento.',
+      'O estúdio tem sede no Recife, em Casa Amarela, e atende Jaboatão dos Guararapes com visitas marcadas. Levantamento, vistorias e entrega acontecem em dias combinados; o deslocamento é curto e entra no escopo desde o orçamento.',
       'Na faixa de Piedade, Candeias e Barra de Jangada, o mar está perto o bastante para pesar em fundação, esquadria e revestimento. No miolo do município, o desafio costuma ser outro: lote estreito, casa que cresceu sem projeto e a necessidade de reorganizar sem derrubar o que funciona.',
     ],
     localLens: [
@@ -244,7 +244,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       {
         question: 'Vocês têm base em Jaboatão dos Guararapes?',
         answer:
-          'Não. A base é o Recife, no Parnamirim, e Jaboatão dos Guararapes é atendida com visitas agendadas. O desenvolvimento do projeto acontece no Recife, com reuniões por vídeo e entregas documentadas.',
+          'Não. A base é o Recife, em Casa Amarela, e Jaboatão dos Guararapes é atendida com visitas agendadas. O desenvolvimento do projeto acontece no Recife, com reuniões por vídeo e entregas documentadas.',
       },
       {
         question: 'Já têm trabalho feito em Jaboatão?',
@@ -307,7 +307,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       {
         question: 'Vocês têm base em Paulista?',
         answer:
-          'Não. A base é o Recife: o escritório fica no Parnamirim. Paulista entra no regime de visitas agendadas, e o projeto é conduzido no Recife entre uma visita e outra.',
+          'Não. A base é o Recife: o escritório fica em Casa Amarela. Paulista entra no regime de visitas agendadas, e o projeto é conduzido no Recife entre uma visita e outra.',
       },
       {
         question: 'Há trabalho construído em Paulista?',
@@ -375,7 +375,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       {
         question: 'Vocês têm base em Caruaru?',
         answer:
-          'Não. A base é o Recife, no Parnamirim — a pouco mais de duas horas de estrada. Caruaru é atendida a distância, com viagens marcadas para as etapas que exigem presença.',
+          'Não. A base é o Recife, em Casa Amarela — a pouco mais de duas horas de estrada. Caruaru é atendida a distância, com viagens marcadas para as etapas que exigem presença.',
       },
       {
         question: 'Já construíram em Caruaru?',
@@ -442,7 +442,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       {
         question: 'Vocês têm base em Gravatá?',
         answer:
-          'Não. O escritório é no Recife, no Parnamirim, e Gravatá é atendida com visitas agendadas. O projeto avança no Recife entre uma visita e outra.',
+          'Não. O escritório é no Recife, em Casa Amarela, e Gravatá é atendida com visitas agendadas. O projeto avança no Recife entre uma visita e outra.',
       },
       {
         question: 'Já fizeram obra em Gravatá?',
