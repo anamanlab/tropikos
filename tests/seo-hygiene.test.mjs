@@ -114,3 +114,24 @@ test('internal page links in built HTML use canonical trailing slashes', async (
 
   assert.deepEqual(violations, [], `Internal links missing trailing slash:\n${violations.join('\n')}`);
 });
+
+test('llms.txt links to its pages with Markdown links (Lighthouse agentic audit)', async () => {
+  const llms = await readFile(path.join(root, 'public/llms.txt'), 'utf8');
+  assert.match(llms, /^# /m, 'llms.txt needs an H1');
+  const links = [...llms.matchAll(/\[[^\]]+\]\((https:\/\/[^)\s]+)\)/g)].map((m) => m[1]);
+  assert.ok(links.length >= 20, `expected at least 20 Markdown links, got ${links.length}`);
+  for (const href of links) {
+    const url = new URL(href);
+    if (url.hostname !== 'tropikos.com.br') continue;
+    const last = url.pathname.split('/').pop() ?? '';
+    assert.ok(
+      url.pathname.endsWith('/') || last.includes('.'),
+      `llms.txt link is missing the canonical trailing slash: ${href}`,
+    );
+  }
+});
+
+test('fingerprinted assets are served with a long immutable cache lifetime', async () => {
+  const headers = await readFile(path.join(root, 'public/_headers'), 'utf8');
+  assert.match(headers, /^\/_astro\/\*\s*\n\s+Cache-Control:\s*public, max-age=31536000, immutable/m);
+});
