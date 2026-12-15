@@ -33,20 +33,20 @@ Não é o encaixe certo para compra de móveis prontos, projetos sem visita téc
 - WhatsApp: +55 81 99302-0201 (alternativo +55 81 99767-4444)
 - Endereço: Rua Ferreira Lopes, 334 — Salas 201/202/203, Parnamirim, Recife — PE, 52060-235
 - Atendimento: segunda a sexta, 9h–18h, visitas com hora marcada
-- Instagram: https://www.instagram.com/tropikosarq/
+- [Instagram](https://www.instagram.com/tropikosarq/)
 
 ## Páginas principais
 
-- Home: https://tropikos.com.br/
-- Estúdio: https://tropikos.com.br/estudio
-- Projetos: https://tropikos.com.br/projetos
-- Serviços: https://tropikos.com.br/servicos
-- Atuação (cidades atendidas): https://tropikos.com.br/atuacao
-- Perguntas frequentes: https://tropikos.com.br/perguntas
-- Contato: https://tropikos.com.br/contato
-- Privacidade: https://tropikos.com.br/privacidade
-- Conteúdo completo para agentes: https://tropikos.com.br/llms-full.txt
-- Sitemap: https://tropikos.com.br/sitemap-index.xml
+- [Home](https://tropikos.com.br/)
+- [Estúdio](https://tropikos.com.br/estudio/)
+- [Projetos](https://tropikos.com.br/projetos/)
+- [Serviços](https://tropikos.com.br/servicos/)
+- [Atuação (cidades atendidas)](https://tropikos.com.br/atuacao/)
+- [Perguntas frequentes](https://tropikos.com.br/perguntas/)
+- [Contato](https://tropikos.com.br/contato/)
+- [Privacidade](https://tropikos.com.br/privacidade/)
+- [Conteúdo completo para agentes](https://tropikos.com.br/llms-full.txt)
+- [Sitemap](https://tropikos.com.br/sitemap-index.xml)
 
 ## Atuação
 
@@ -54,28 +54,28 @@ O estúdio tem sede no Recife, no Parnamirim, e atende projetos em outras cidade
 
 Onde há obra concluída: Recife (Apartamento Rosarinho), Gravatá (Casa Centro Gravatá), Praia dos Carneiros em Tamandaré (Bangalô 48 e Bangalô 60). As demais cidades são atendimento a projetos, sem obra executada até o momento — as páginas de cada cidade dizem isso de forma explícita.
 
-- Olinda: https://tropikos.com.br/atuacao/olinda
-- Jaboatão dos Guararapes: https://tropikos.com.br/atuacao/jaboatao-dos-guararapes
-- Paulista: https://tropikos.com.br/atuacao/paulista
-- Caruaru: https://tropikos.com.br/atuacao/caruaru
-- Gravatá: https://tropikos.com.br/atuacao/gravata
+- [Olinda](https://tropikos.com.br/atuacao/olinda/)
+- [Jaboatão dos Guararapes](https://tropikos.com.br/atuacao/jaboatao-dos-guararapes/)
+- [Paulista](https://tropikos.com.br/atuacao/paulista/)
+- [Caruaru](https://tropikos.com.br/atuacao/caruaru/)
+- [Gravatá](https://tropikos.com.br/atuacao/gravata/)
 
 ## Projetos
 
 Por ordem do catálogo. Cada página traz escopo, área, ano, local e fotografia.
 
-- Casa BRUT (Recife, PE): https://tropikos.com.br/projetos/casa-brut
-- Casas Geminadas Condomínio (Gravatá, PE): https://tropikos.com.br/projetos/casas-geminadas-condominio
-- Casa Ipubi (Ipubi, PE): https://tropikos.com.br/projetos/casa-ipubi
-- Apartamento Edf Diva (Recife, PE): https://tropikos.com.br/projetos/apartamento-edf-diva
-- Apartamento Graças (Recife, PE): https://tropikos.com.br/projetos/apartamento-gracas
-- Casa Ouricuri (Ouricuri, PE): https://tropikos.com.br/projetos/casa-ouricuri
-- Apartamento Rosarinho (Recife, PE): https://tropikos.com.br/projetos/apartamento-rosarinho
-- Clínica Esthetica (Recife, PE): https://tropikos.com.br/projetos/clinica-esthetica
-- Casa Centro Gravatá (Gravatá, PE): https://tropikos.com.br/projetos/casa-gravata
-- Casa em Bonito (Bonito, PE): https://tropikos.com.br/projetos/casa-bonito
-- Bangalô 60 Carneiros (Praia dos Carneiros, Tamandaré, PE): https://tropikos.com.br/projetos/bangalo-60-carneiros
-- Bangalô 48 Carneiros (Praia dos Carneiros, Tamandaré, PE): https://tropikos.com.br/projetos/bangalo-48-carneiros
+- [Casa BRUT (Recife, PE)](https://tropikos.com.br/projetos/casa-brut/)
+- [Casas Geminadas Condomínio (Gravatá, PE)](https://tropikos.com.br/projetos/casas-geminadas-condominio/)
+- [Casa Ipubi (Ipubi, PE)](https://tropikos.com.br/projetos/casa-ipubi/)
+- [Apartamento Edf Diva (Recife, PE)](https://tropikos.com.br/projetos/apartamento-edf-diva/)
+- [Apartamento Graças (Recife, PE)](https://tropikos.com.br/projetos/apartamento-gracas/)
+- [Casa Ouricuri (Ouricuri, PE)](https://tropikos.com.br/projetos/casa-ouricuri/)
+- [Apartamento Rosarinho (Recife, PE)](https://tropikos.com.br/projetos/apartamento-rosarinho/)
+- [Clínica Esthetica (Recife, PE)](https://tropikos.com.br/projetos/clinica-esthetica/)
+- [Casa Centro Gravatá (Gravatá, PE)](https://tropikos.com.br/projetos/casa-gravata/)
+- [Casa em Bonito (Bonito, PE)](https://tropikos.com.br/projetos/casa-bonito/)
+- [Bangalô 60 Carneiros (Praia dos Carneiros, Tamandaré, PE)](https://tropikos.com.br/projetos/bangalo-60-carneiros/)
+- [Bangalô 48 Carneiros (Praia dos Carneiros, Tamandaré, PE)](https://tropikos.com.br/projetos/bangalo-48-carneiros/)
 
 ## Como começar um projeto
 
